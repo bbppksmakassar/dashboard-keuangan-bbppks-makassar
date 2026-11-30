@@ -9,8 +9,11 @@ import vm from "vm";
 
 const root = process.cwd();
 const html = readFileSync(join(root, "index.html"), "utf8");
-const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
-const code = script.slice(0, script.indexOf("/* ---------- state ---------- */"));
+// Pilih blok <script> utama (yang memuat penanda state), bukan skrip kecil lain seperti skrip layar loading.
+const MARK = "/* ---------- state ---------- */";
+const script = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]).find((t) => t.includes(MARK));
+if (!script) throw new Error("Blok <script> utama (dengan penanda state) tidak ditemukan di index.html");
+const code = script.slice(0, script.indexOf(MARK));
 
 const mod = await import(pathToFileURL(join(root, "node_modules/pdfjs-dist/legacy/build/pdf.js")).href);
 const pdfjsLib = mod.default || mod;
