@@ -10,8 +10,7 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-datalabels/2.2.0/chartjs-plugin-datalabels.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
 <style>
   :root{
     --teal:#4FB08A; --orange:#E0994D; --red:#E2685A; --gold:#E0B563; --grey:#9AA79E;
@@ -338,15 +337,13 @@
   }
 
   /* rincian sisa anggaran per jenis belanja saat baris satker disorot / diklik */
-  #tableBody tr.row-click{ cursor:pointer; }
-  #tableBody tr.row-click:hover td{ background:rgba(255,255,255,.035); }
-  #tableBody tr.row-click.row-hl:hover td{ background:rgba(224,153,77,.2); }
-  #tableBody tr.row-open td{ background:rgba(255,255,255,.05); border-bottom-color:transparent; }
-  #tableBody tr.row-click:focus-visible{ outline:2px solid var(--teal); outline-offset:-2px; }
+  #tableBody tr.row-click, #ikpaTableBody tr.row-click{ cursor:pointer; }
+    #tableBody tr.row-open td, #ikpaTableBody tr.row-open td{ background:rgba(255,255,255,.05); border-bottom-color:transparent; }
+  #tableBody tr.row-click:focus-visible, #ikpaTableBody tr.row-click:focus-visible{ outline:2px solid var(--teal); outline-offset:-2px; }
   .row-chev{ display:inline-block; width:14px; margin-right:4px; color:var(--faint); transition:transform .2s ease; font-size:11px; }
   tr.row-open .row-chev{ transform:rotate(90deg); color:var(--orange); }
   tr.row-detail > td{ padding:0 12px 14px 12px; background:rgba(255,255,255,.05); }
-  .rd-box{ background:#0E1411; border:1px solid var(--line); border-radius:12px; padding:12px 14px; max-width:720px; }
+  .rd-box{ background:#0E1411; border:1px solid var(--line); border-radius:12px; padding:12px 14px; width:min(760px, calc(100vw - 100px)); position:sticky; left:12px; }
   .rd-head{ font-size:12px; color:var(--sub); margin-bottom:8px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
   .rd-head b{ color:var(--ink); font-weight:600; }
   .rd-tbl{ width:100%; border-collapse:collapse; font-size:12px; }
@@ -357,8 +354,6 @@
   .rd-sisa.neg{ color:var(--red); }
   .rd-bar{ height:4px; border-radius:99px; background:rgba(255,255,255,.08); margin-top:4px; overflow:hidden; min-width:60px; }
   .rd-bar i{ display:block; height:100%; border-radius:99px; }
-  #rowPop{ position:fixed; z-index:900; display:none; pointer-events:none; width:min(420px, calc(100vw - 24px)); box-shadow:0 14px 40px rgba(0,0,0,.55); border-radius:12px; }
-  #rowPop .rd-box{ max-width:none; border-color:var(--border); background:#0F1612; }
   @media(max-width:560px){ .rd-tbl .hide-sm{ display:none; } }
   .skeleton-line{
     height:14px; border-radius:6px; margin:8px auto; background:linear-gradient(90deg,#1E2521 25%,#2A322D 37%,#1E2521 63%);
@@ -578,7 +573,7 @@
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8A968F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
                 <input type="text" id="akunSubSearchInput" placeholder="Cari sub komponen / akun / item…" />
               </div>
-                <button type="button" class="dl-btn" id="akunSubPdfBtn" style="color:#E0B563; border-color:#E0B56355;" title="Unduh rincian sub komponen sebagai PDF"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg><span id="akunSubPdfLabel">Unduh PDF Filter</span></button>
+                <button type="button" class="dl-btn" id="akunSubXlsBtn" style="color:#E0B563; border-color:#E0B56355;" title="Unduh rincian sub komponen sebagai file Excel (mengikuti filter yang aktif)"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg><span id="akunSubXlsLabel">Unduh Excel Filter</span></button>
               </div>
             </div>
             <div id="akunAttnSummary" class="attn-summary"></div>
@@ -1029,6 +1024,38 @@ async function parseRealisasiPdf(file){
 }
 
 /* ---------- IKPA parser (validated: 46/46 rows match) ---------- */
+// Indikator turunan IKPA: tiap satker punya 3 baris (NILAI, BOBOT, NILAI AKHIR). Urutan kolom indikator di PDF:
+// Revisi DIPA, Deviasi Hal. III DIPA, Penyerapan Anggaran, Belanja Kontraktual, Penyelesaian Tagihan,
+// Pengelolaan UP dan TUP, Capaian Output. Dispensasi SPM (pengurangan) ada di baris BOBOT.
+const IKPA_INDIKATOR = [
+  {nama:"Revisi DIPA", aspek:"perencanaan"},
+  {nama:"Deviasi Halaman III DIPA", aspek:"perencanaan"},
+  {nama:"Penyerapan Anggaran", aspek:"pelaksanaan"},
+  {nama:"Belanja Kontraktual", aspek:"pelaksanaan"},
+  {nama:"Penyelesaian Tagihan", aspek:"pelaksanaan"},
+  {nama:"Pengelolaan UP dan TUP", aspek:"pelaksanaan"},
+  {nama:"Capaian Output", aspek:"hasil"},
+];
+function extractIkpaIndikator(blockLines){
+  const numsAfterLabel = (re)=>{
+    for(const l of blockLines){
+      const lab = l.items.find(it=> re.test(it.text.trim()));
+      if(!lab) continue;
+      return l.items.filter(it=> it.x > lab.x+4 && /^-?\d[\d.]*(,\d+)?%?$/.test(it.text.trim())).sort((a,b)=>a.x-b.x).map(it=>it.text.trim());
+    }
+    return null;
+  };
+  const nilai = numsAfterLabel(/^NILAI$/i), bobot = numsAfterLabel(/^BOBOT$/i), akhir = numsAfterLabel(/^NILAI AKHIR$/i);
+  const n = IKPA_INDIKATOR.length;
+  if(!nilai || !bobot || !akhir || nilai.length!==n || akhir.length!==n) return {};
+  const bobotInt = bobot.filter(t=>/^\d+$/.test(t));         // bobot indikator berupa bilangan bulat
+  const bobotDec = bobot.filter(t=>!/^\d+$/.test(t));         // nilai aspek, total, konversi, dispensasi, nilai akhir
+  if(bobotInt.length!==n) return {};
+  return {
+    indikator: IKPA_INDIKATOR.map((d,i)=>({ ...d, nilai:num2(nilai[i]), bobot:num2(bobotInt[i]), nilaiAkhir:num2(akhir[i]) })),
+    dispensasi: bobotDec.length>=2 ? num2(bobotDec[bobotDec.length-2]) : null,
+  };
+}
 async function parseIkpaPdf(file){
   const pages = await extractPdfPages(file);
   if(pages.length===0) throw new Error("PDF kosong");
@@ -1083,7 +1110,9 @@ async function parseIkpaPdf(file){
         cellsByCol[c].push(it.text);
       }));
       const row = centers.map((_,ci)=> cellsByCol[ci] ? cellsByCol[ci].join(" ").replace(/\s+/g," ").trim() : "");
+      const ind = extractIkpaIndikator(blockLines);
       records.push({
+        ...ind,
         no: parseInt(no,10)||0,
         uraian: row[5] || "",
         perencanaan: num2(row[perencCol]),
@@ -1280,6 +1309,12 @@ const navIkpa = document.getElementById("navIkpa");
 const navAkun = document.getElementById("navAkun");
 const sidebarEl = document.getElementById("sidebar");
 function switchView(view){
+  // pindah sub menu: tutup semua rincian satker yang sedang terbuka
+  if(typeof ikpaExpanded!=="undefined" && ikpaExpanded){ ikpaExpanded=null; if(typeof IKPA_DATA!=="undefined" && IKPA_DATA.length) renderIkpaTable(); }
+  if(typeof expandedRows!=="undefined" && expandedRows.size){
+    expandedRows.clear();
+    if(typeof table!=="undefined" && table) renderTable(table, selectedGroup||table.totalName);
+  }
   activeView = view;
   const els = { realisasi: document.getElementById("realisasiView"), ikpa: document.getElementById("ikpaView"), akun: document.getElementById("akunView") };
   Object.values(els).forEach(el=> el.classList.add("view-fade"));
@@ -1665,6 +1700,59 @@ function renderIkpaHighlight(){
     `Sumber: Indikator Pelaksanaan Anggaran Satker, DJPb Kemenkeu — periode ${IKPA_PERIODE}. Nilai Hasil Pelaksanaan Anggaran 0,00 karena Capaian Output belum tersedia pada periode berjalan.`;
 }
 
+let ikpaExpanded = null;
+function ikpaDetailHtml(r, rank){
+  const n = IKPA_DATA.length || 1;
+  const avg = (k)=> IKPA_DATA.reduce((sum,x)=> sum + (x[k]||0), 0) / n;
+  const aspek = [
+    {nama:"Kualitas Perencanaan Anggaran", k:"perencanaan"},
+    {nama:"Kualitas Pelaksanaan Anggaran", k:"pelaksanaan"},
+    {nama:"Kualitas Hasil Pelaksanaan", k:"hasil"},
+  ];
+  const avgAkhir = avg("nilaiAkhir");
+  const selisih = (v,a)=>{ const d=v-a; return `<span style="color:${d<0?"var(--red)":"var(--teal)"}">${d>0?"+":""}${d.toFixed(2)}</span>`; };
+  if(r.indikator){
+    return `<div class="rd-box">
+    <div class="rd-head"><span>Indikator turunan — <b>${r.uraian}</b></span><span>Peringkat <b>${rank||"-"}</b> dari ${n} · ${ikpaCatPill(r.nilaiAkhir)}</span></div>
+    ${ikpaIndikatorHtml(r, true)}</div>`;
+  }
+  return `<div class="rd-box">
+    <div class="rd-head"><span>Rincian IKPA — <b>${r.uraian}</b></span><span>Peringkat <b>${rank||"-"}</b> dari ${n} · ${ikpaCatPill(r.nilaiAkhir)}</span></div>
+    <table class="rd-tbl">
+      <thead><tr><th>Aspek</th><th class="num">Nilai</th><th class="num hide-sm">Rata-rata satker</th><th class="num">Selisih</th></tr></thead>
+      <tbody>${aspek.map(a=>`<tr>
+        <td>${a.nama}<div class="rd-bar"><i style="width:${Math.max(0,Math.min(100,r[a.k]))}%; background:${ikpaColor(r[a.k])}"></i></div></td>
+        <td class="num" style="font-weight:600; color:${ikpaColor(r[a.k])}">${r[a.k].toFixed(2)}</td>
+        <td class="num hide-sm">${avg(a.k).toFixed(2)}</td>
+        <td class="num">${selisih(r[a.k], avg(a.k))}</td></tr>`).join("")}
+        <tr><td>Nilai Total</td><td class="num">${r.nilaiTotal.toFixed(2)}</td><td class="num hide-sm">${avg("nilaiTotal").toFixed(2)}</td><td class="num">${selisih(r.nilaiTotal, avg("nilaiTotal"))}</td></tr>
+        <tr><td>Konversi Bobot</td><td class="num">${r.konversiBobot.toFixed(2)}%</td><td class="num hide-sm">${avg("konversiBobot").toFixed(2)}%</td><td class="num">${selisih(r.konversiBobot, avg("konversiBobot"))}</td></tr>
+        <tr><td><b>Nilai Akhir</b></td><td class="num" style="font-weight:700; color:${ikpaColor(r.nilaiAkhir)}">${r.nilaiAkhir.toFixed(2)}</td><td class="num hide-sm">${avgAkhir.toFixed(2)}</td><td class="num">${selisih(r.nilaiAkhir, avgAkhir)}</td></tr>
+      </tbody>
+    </table>
+    ${r.indikator ? ikpaIndikatorHtml(r) : ""}</div>`;
+}
+function ikpaIndikatorHtml(r, noTitle){
+  const avgNilai = (idx)=>{ const xs=IKPA_DATA.filter(x=>x.indikator).map(x=>x.indikator[idx].nilai); return xs.length ? xs.reduce((a,b)=>a+b,0)/xs.length : 0; };
+  const aspekNama = {perencanaan:"Kualitas Perencanaan Anggaran", pelaksanaan:"Kualitas Pelaksanaan Anggaran", hasil:"Kualitas Hasil Pelaksanaan Anggaran"};
+  let html = `${noTitle ? "" : `<div class="rd-head" style="margin-top:14px;"><span>Indikator turunan</span></div>`}
+    <table class="rd-tbl"><thead><tr><th>Indikator</th><th class="num">Bobot</th><th class="num">Nilai</th><th class="num">Nilai akhir</th><th class="num hide-sm">Rata-rata satker</th></tr></thead><tbody>`;
+  let last = "";
+  r.indikator.forEach((d,i)=>{
+    if(d.aspek!==last){ last=d.aspek; html += `<tr><td colspan="5" style="color:var(--gold); font-weight:600; font-size:11.5px; padding-top:10px;">${aspekNama[d.aspek]}</td></tr>`; }
+    html += `<tr>
+      <td>${d.nama}<div class="rd-bar"><i style="width:${Math.max(0,Math.min(100,d.nilai))}%; background:${ikpaColor(d.nilai)}"></i></div></td>
+      <td class="num">${d.bobot}</td>
+      <td class="num" style="font-weight:600; color:${ikpaColor(d.nilai)}">${d.nilai.toFixed(2)}</td>
+      <td class="num">${d.nilaiAkhir.toFixed(2)}</td>
+      <td class="num hide-sm">${avgNilai(i).toFixed(2)}</td></tr>`;
+  });
+  if(r.dispensasi!=null){
+    html += `<tr><td colspan="5" style="color:var(--gold); font-weight:600; font-size:11.5px; padding-top:10px;">Pengurangan</td></tr>
+      <tr><td>Dispensasi SPM (pengurangan nilai)</td><td class="num">–</td><td class="num" style="font-weight:600; color:${r.dispensasi>0?"var(--red)":"var(--teal)"}">${r.dispensasi.toFixed(2)}</td><td class="num">${r.dispensasi.toFixed(2)}</td><td class="num hide-sm">–</td></tr>`;
+  }
+  return html + `</tbody></table>`;
+}
 function renderIkpaTable(){
   const card=document.getElementById("ikpaTableCard");
   if(!IKPA_DATA.length){ card.style.display="none"; return; }
@@ -1693,10 +1781,12 @@ function renderIkpaTable(){
     body.innerHTML = `<tr><td colspan="9" class="empty-row">Tidak ada data yang cocok.</td></tr>`;
     return;
   }
-  body.innerHTML = rows.map(r=>`
-    <tr class="${isMakassarName(r.uraian)?"row-hl ik":""}">
+  body.innerHTML = rows.map((r,i)=>{
+    const open = ikpaExpanded===r.uraian;
+    return `
+    <tr class="row-click ${isMakassarName(r.uraian)?"row-hl ik":""} ${open?"row-open":""}" data-i="${i}" tabindex="0" aria-expanded="${open}">
       <td style="color:#8A968F">${r.no}</td>
-      <td>${r.uraian}</td>
+      <td><span class="row-chev">›</span>${r.uraian}</td>
       <td class="num">${r.perencanaan.toFixed(2)}</td>
       <td class="num">${r.pelaksanaan.toFixed(2)}</td>
       <td class="num">${r.hasil.toFixed(2)}</td>
@@ -1704,7 +1794,13 @@ function renderIkpaTable(){
       <td class="num">${r.konversiBobot.toFixed(2)}%</td>
       <td class="num" style="font-weight:500; color:${ikpaColor(r.nilaiAkhir)}"><span style="display:inline-block; min-width:44px; text-align:right;">${r.nilaiAkhir.toFixed(2)}</span>${rankChangeBadgeHtml(r.uraian, rankByUraian[r.uraian], yesterdayRanks)}</td>
       <td>${ikpaCatPill(r.nilaiAkhir)}</td>
-    </tr>`).join("");
+    </tr>${open ? `<tr class="row-detail"><td colspan="9">${ikpaDetailHtml(r, rankByUraian[r.uraian])}</td></tr>` : ""}`;
+  }).join("");
+  body.querySelectorAll("tr.row-click").forEach(tr=>{
+    const toggle=()=>{ const r=rows[+tr.dataset.i]; if(!r) return; ikpaExpanded = (ikpaExpanded===r.uraian) ? null : r.uraian; renderIkpaTable(); };
+    tr.onclick=toggle;
+    tr.onkeydown=(e)=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); toggle(); } };
+  });
 }
 
 function renderAkunView(){
@@ -1834,85 +1930,77 @@ function attnLevel(pct, sisa, pagu, akunKode){
   return pct < target ? 2 : 0;
 }
 
-/* ---------- unduh PDF rincian per sub komponen (mengikuti pencarian / filter yang sedang aktif) ---------- */
-function downloadAkunSubPdf(){
+/* ---------- unduh Excel rincian per sub komponen (mengikuti pencarian / filter yang sedang aktif) ---------- */
+async function downloadAkunSubExcel(){
   const st = akunExportState;
   if(!st || st.groups.length===0){ showToast("Tidak ada data untuk diunduh"); return; }
-  const JsPDF = window.jspdf && window.jspdf.jsPDF;
-  if(!JsPDF){ showToast("Pustaka PDF belum termuat. Periksa koneksi internet lalu coba lagi."); return; }
-  const doc = new JsPDF({ orientation:"landscape", unit:"pt", format:"a4" });
-  if(typeof doc.autoTable !== "function"){ showToast("Pustaka tabel PDF belum termuat. Coba muat ulang halaman."); return; }
-
-  const pageW = doc.internal.pageSize.getWidth(), pageH = doc.internal.pageSize.getHeight();
-  const M = 36;
-  const rp = (n)=> Math.round(n).toLocaleString("id-ID");
+  if(!window.ExcelJS){ showToast("Pustaka Excel belum termuat. Periksa koneksi internet lalu coba lagi."); return; }
+  const wb = new ExcelJS.Workbook();
+  wb.creator = "Dasbor Realisasi Anggaran dan IKPA - BBPPKS Makassar";
+  const ws = wb.addWorksheet("Rincian Sub Komponen", { views:[{ showGridLines:false }] });
+  ws.columns = [{ width:62 }, { width:18 }, { width:18 }, { width:18 }, { width:11 }];
   const nRows = st.groups.reduce((sum,g)=> sum + g.rows.length, 0);
-
-  // Judul + keterangan filter
-  let y = 40;
-  doc.setFont("helvetica","bold"); doc.setFontSize(15); doc.setTextColor(30,30,30);
-  doc.text("Rincian per Sub Komponen - FA Detail", M, y); y += 18;
-  doc.setFont("helvetica","normal"); doc.setFontSize(9.5); doc.setTextColor(80,80,80);
-  const head1 = [akunData.satkerNama, akunData.printedDate ? `FA Detail per ${akunData.printedDate}` : ""].filter(Boolean).join("  |  ");
-  if(head1){ doc.text(head1, M, y); y += 13; }
   const tw = currentTriwulan();
   const filters = [];
   if(st.q) filters.push(`Pencarian: "${st.q}"`);
   if(st.saldoOnly) filters.push("Hanya item yang masih bersaldo (sisa tidak nol, termasuk negatif)");
   if(st.attnOnly) filters.push(`Hanya baris di bawah target (target realisasi${tw ? " triwulan "+["I","II","III","IV"][tw-1] : ""} atau sisa negatif)`);
-  doc.text((filters.length ? "Filter: "+filters.join("; ") : "Filter: semua data (tanpa filter)") +
-           `  |  ${st.groups.length} dari ${st.totalGroups} sub komponen, ${nRows} baris`, M, y); y += 8;
 
-  const accents = [[224,181,99],[79,176,138],[224,153,77],[226,104,90],[127,166,224]];
+  const argb = (hex)=> "FF"+hex.replace("#","").toUpperCase();
+  const thin = { style:"thin", color:{ argb:"FFDDDDD5" } };
+  const border = { top:thin, left:thin, bottom:thin, right:thin };
+  const addText = (text, opts={})=>{
+    const row = ws.addRow([text]); ws.mergeCells(row.number,1,row.number,5);
+    const c = row.getCell(1); c.font = { name:"Calibri", size:opts.size||10, bold:!!opts.bold, color:{ argb:opts.color||"FF444444" } };
+    c.alignment = { vertical:"middle", wrapText:true }; if(opts.height) row.height = opts.height;
+    return row;
+  };
+  addText("Rincian per Sub Komponen - FA Detail", { size:15, bold:true, color:"FF1E1E1E", height:24 });
+  const head1 = [akunData.satkerNama, akunData.printedDate ? `FA Detail per ${akunData.printedDate}` : ""].filter(Boolean).join("  |  ");
+  if(head1) addText(head1);
+  addText((filters.length ? "Filter: "+filters.join("; ") : "Filter: semua data (tanpa filter)") + `  |  ${st.groups.length} dari ${st.totalGroups} sub komponen, ${nRows} baris`);
+
+  const accents = ["E0B563","4FB08A","E0994D","E2685A","7FA6E0"];
   st.groups.forEach((g, gi)=>{
-    if(y > pageH - 120){ doc.addPage(); y = 40; } else y += 8;
-    const acc = accents[gi % accents.length];
-    const body = g.rows.map(r=>{
+    ws.addRow([]);
+    const gr = ws.addRow([g.label]); ws.mergeCells(gr.number,1,gr.number,5);
+    const gc = gr.getCell(1);
+    gc.font = { name:"Calibri", size:11, bold:true, color:{ argb:"FF191919" } };
+    gc.fill = { type:"pattern", pattern:"solid", fgColor:{ argb:argb(accents[gi % accents.length]) } };
+    gc.alignment = { vertical:"middle", wrapText:true }; gr.height = 22;
+    const hr = ws.addRow(["Uraian","Pagu (Rp)","Realisasi (Rp)","Sisa (Rp)","%"]);
+    hr.eachCell((c,ci)=>{
+      c.font = { name:"Calibri", size:10, bold:true, color:{ argb:"FFFFFFFF" } };
+      c.fill = { type:"pattern", pattern:"solid", fgColor:{ argb:"FF3C423E" } };
+      c.alignment = { horizontal: ci===1 ? "left" : "right", vertical:"middle" }; c.border = border;
+    });
+    g.rows.forEach(r=>{
       const isAkun = r.kind==="akun";
-      const red = r.flag ? { textColor:[200,45,35], fontStyle:"bold" } : {};
-      return [
-        { content:r.text, styles:{ fontStyle:isAkun?"bold":"normal", cellPadding:{ top:3, bottom:3, left:isAkun?5:20, right:4 } } },
-        rp(r.pagu), rp(r.real),
-        { content:rp(r.sisa), styles:red },
-        { content:r.pct.toFixed(2)+"%", styles:r.flag ? red : {} },
-      ].map(c=> (typeof c==="string" ? { content:c } : c)).map((c,ci)=> isAkun ? { ...c, styles:{ fillColor:[243,243,236], fontStyle:"bold", ...(c.styles||{}) } } : c);
+      const row = ws.addRow([r.text, r.pagu, r.real, r.sisa, (r.pct||0)/100]);
+      row.eachCell((c,ci)=>{
+        c.border = border;
+        const red = r.flag && (ci===4 || ci===5);
+        c.font = { name:"Calibri", size:10, bold: isAkun || red, color:{ argb: red ? "FFC82D23" : "FF1E1E1E" } };
+        if(isAkun) c.fill = { type:"pattern", pattern:"solid", fgColor:{ argb:"FFF3F3EC" } };
+        if(ci===1) c.alignment = { indent: isAkun ? 0 : 2, vertical:"middle", wrapText:true };
+        else { c.alignment = { horizontal:"right", vertical:"middle" }; c.numFmt = ci===5 ? "0.00%" : "#,##0;[Red]-#,##0"; }
+      });
     });
-    doc.autoTable({
-      startY: y,
-      margin: { top:40, left:M, right:M, bottom:36 },
-      showHead: "everyPage",
-      rowPageBreak: "avoid",
-      theme: "grid",
-      styles: { font:"helvetica", fontSize:8, cellPadding:3, lineColor:[225,225,220], lineWidth:0.4, textColor:[30,30,30], overflow:"linebreak" },
-      head: [
-        [{ content:g.label,
-           colSpan:5, styles:{ halign:"left", fillColor:acc, textColor:[25,25,25], fontStyle:"bold", fontSize:9, cellPadding:5 } }],
-        ["Uraian", "Pagu (Rp)", "Realisasi (Rp)", "Sisa (Rp)", "%"],
-      ],
-      headStyles: { fillColor:[60,66,62], textColor:255, fontStyle:"bold", fontSize:8 },
-      columnStyles: { 0:{ cellWidth:"auto" }, 1:{ halign:"right", cellWidth:90 }, 2:{ halign:"right", cellWidth:90 }, 3:{ halign:"right", cellWidth:90 }, 4:{ halign:"right", cellWidth:48 } },
-      didParseCell: (d)=>{
-        // baris judul grup rata kiri; label kolom angka pada header rata kanan
-        if(d.section==="head" && d.row.index===1 && d.column.index>0) d.cell.styles.halign = "right";
-      },
-      body,
-    });
-    y = doc.lastAutoTable.finalY;
   });
+  ws.pageSetup = { orientation:"landscape", fitToPage:true, fitToWidth:1, fitToHeight:0 };
 
-  // Nomor halaman
-  const total = doc.internal.getNumberOfPages();
-  for(let i=1;i<=total;i++){
-    doc.setPage(i);
-    doc.setFont("helvetica","normal"); doc.setFontSize(8); doc.setTextColor(120,120,120);
-    doc.text(`Halaman ${i} dari ${total}`, pageW - M, pageH - 18, { align:"right" });
-    doc.text("Dasbor Realisasi Anggaran dan IKPA - BBPPKS Makassar", M, pageH - 18);
-  }
-
-  const iso = idDateToIso(akunData.printedDate) || "";
-  const filtered = st.q || st.attnOnly || st.saldoOnly;
-  doc.save(`FA-Detail_Rincian-Sub-Komponen${iso?"_"+iso:""}${filtered?"_hasil-filter":""}.pdf`);
-  showToast("PDF berhasil dibuat");
+  try{
+    const buf = await wb.xlsx.writeBuffer();
+    const iso = idDateToIso(akunData.printedDate) || "";
+    const filtered = st.q || st.attnOnly || st.saldoOnly;
+    const name = `FA-Detail_Rincian-Sub-Komponen${iso?"_"+iso:""}${filtered?"_hasil-filter":""}.xlsx`;
+    const blob = new Blob([buf], { type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a"); a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=> URL.revokeObjectURL(url), 2000);
+    showToast("File Excel berhasil dibuat");
+  }catch(e){ showToast("Gagal membuat file Excel: "+(e && e.message || e)); }
 }
 
 function renderAkunSubView(){
@@ -2028,11 +2116,11 @@ function renderAkunSubView(){
     exportGroups.push({ label:groupLabel, pagu:gPagu, real:gReal, pct:gPct, below:gKritis, rows:groupExportRows });
   });
   akunExportState = { groups:exportGroups, q:akunSubSearch.trim(), attnOnly:akunAttnOnly, saldoOnly:akunSaldoOnly, totalGroups:groupLabels.length };
-  const pdfBtn = document.getElementById("akunSubPdfBtn");
+  const pdfBtn = document.getElementById("akunSubXlsBtn");
   if(pdfBtn){
     pdfBtn.disabled = exportGroups.length===0;
     pdfBtn.style.opacity = exportGroups.length===0 ? ".5" : "1";
-    pdfBtn.onclick = downloadAkunSubPdf;
+    pdfBtn.onclick = downloadAkunSubExcel;
   }
 
   const container=document.getElementById("akunSubGroups");
@@ -2088,7 +2176,6 @@ function renderTable(table, group){
 
   const rows=computeTableRows(table, group);
   const body=document.getElementById("tableBody");
-  hideRowPop();
   if(rows.length===0){
     body.innerHTML = `<tr><td colspan="6" class="empty-row">Tidak ada data yang cocok.</td></tr>`;
     return;
@@ -2111,34 +2198,12 @@ function renderTable(table, group){
     if(expandedRows.has(r.entity)) expandedRows.delete(r.entity); else { expandedRows.clear(); expandedRows.add(r.entity); }
     renderTable(table, group);
   };
-  const canHover = window.matchMedia && window.matchMedia("(hover:hover) and (pointer:fine)").matches;
   body.querySelectorAll("tr.row-click").forEach(tr=>{
     tr.onclick=()=>toggle(tr);
     tr.onkeydown=(e)=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); toggle(tr); } };
-    if(canHover){
-      tr.onmouseenter=(e)=>{ const r=rows[+tr.dataset.i]; if(!r || expandedRows.has(r.entity)) return; showRowPop(rowDetailHtml(table, r), e); };
-      tr.onmousemove=(e)=>{ const r=rows[+tr.dataset.i]; if(r && !expandedRows.has(r.entity)) moveRowPop(e); };
-      tr.onmouseleave=hideRowPop;
-    }
   });
 }
-function showRowPop(html, e){
-  const pop=document.getElementById("rowPop"); if(!pop) return;
-  pop.innerHTML=html; pop.style.display="block"; moveRowPop(e);
-}
-function moveRowPop(e){
-  const pop=document.getElementById("rowPop"); if(!pop || pop.style.display!=="block") return;
-  const pad=14, w=pop.offsetWidth, h=pop.offsetHeight;
-  let x=e.clientX+pad, y=e.clientY+pad;
-  if(x+w>window.innerWidth-8) x=Math.max(8, e.clientX-w-pad);
-  if(y+h>window.innerHeight-8) y=Math.max(8, e.clientY-h-pad);
-  pop.style.left=x+"px"; pop.style.top=y+"px";
-}
-function hideRowPop(){ const pop=document.getElementById("rowPop"); if(pop) pop.style.display="none"; }
-window.addEventListener("scroll", hideRowPop, {passive:true});
-
 </script>
-<div id="rowPop" aria-hidden="true"></div>
 <div class="toast-wrap" id="toastWrap"></div>
 </body>
 </html>
