@@ -259,12 +259,12 @@
   .ld-wrap{ background:#0B100E; color:#E8EEEA; }
   .ld-center{ position:relative; width:100%; max-width:440px; text-align:center; animation:ldIn .8s ease both; }
   @keyframes ldIn{ from{ opacity:0; transform:scale(.96); } to{ opacity:1; transform:none; } }
-  .ld-hero{ position:relative; width:132px; height:132px; margin:0 auto; display:flex; align-items:center; justify-content:center; }
+  .ld-hero{ position:relative; width:220px; height:220px; margin:0 auto; display:flex; align-items:center; justify-content:center; }
   .ld-hero::before{ content:""; position:absolute; top:0; right:0; bottom:0; left:0; border-radius:50%; border:1.5px solid rgba(255,255,255,.08); }
-  .ld-arc{ position:absolute; top:0; right:0; bottom:0; left:0; border-radius:50%; border:1.5px solid transparent; border-top-color:#4FB08A; animation:ldSpin 1.4s cubic-bezier(.5,.15,.5,.85) infinite; }
+  .ld-arc{ position:absolute; top:0; right:0; bottom:0; left:0; border-radius:50%; border:2px solid transparent; border-top-color:#4FB08A; animation:ldSpin 1.4s cubic-bezier(.5,.15,.5,.85) infinite; }
   @keyframes ldSpin{ to{ transform:rotate(360deg); } }
-  .ld-logo{ width:92px; height:92px; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center; animation:ldBreath 2.4s ease-in-out infinite; }
-  .ld-logo img{ width:58px; height:auto; display:block; }
+  .ld-logo{ width:156px; height:156px; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center; animation:ldBreath 2.4s ease-in-out infinite; }
+  .ld-logo img{ width:98px; height:auto; display:block; }
   @keyframes ldBreath{ 0%,100%{ opacity:.92; } 50%{ opacity:1; } }
   .ld-title{ font-size:21px; font-weight:600; letter-spacing:.01em; }
   .ld-title .dots span{ animation:ldDot 1.4s infinite both; }
@@ -310,7 +310,7 @@
   .ld-wrap.is-error .ld-arc{ animation:none; border-color:#E2685A; }
   .ld-wrap.is-error .ld-hero{ margin-bottom:24px; }
   .ld-wrap.is-error .ld-bar i{ background:var(--red); } .ld-wrap.is-error .ld-bar i::after{ display:none; }
-  @media(max-width:560px){ .ld-title{ font-size:18px; } }
+  @media(max-width:560px){ .ld-title{ font-size:18px; } .ld-hero{ width:168px; height:168px; } .ld-logo{ width:118px; height:118px; } .ld-logo img{ width:74px; } }
   /* "kurangi gerakan": putaran tetap berjalan, hanya diperlambat */
   @media(prefers-reduced-motion:reduce){ .ld-arc{ animation-duration:2.6s; } .ld-logo{ animation:none; } }
 
