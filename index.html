@@ -336,6 +336,30 @@
     .ld-bg i, .ld-logo .shine{ animation:none; display:none; }
     .ld-ripple{ animation-duration:6s; } .ld-logo{ animation-duration:5s; } .ld-eq b{ animation-duration:2.2s; }
   }
+
+  /* rincian sisa anggaran per jenis belanja saat baris satker disorot / diklik */
+  #tableBody tr.row-click{ cursor:pointer; }
+  #tableBody tr.row-click:hover td{ background:rgba(255,255,255,.035); }
+  #tableBody tr.row-click.row-hl:hover td{ background:rgba(224,153,77,.2); }
+  #tableBody tr.row-open td{ background:rgba(255,255,255,.05); border-bottom-color:transparent; }
+  #tableBody tr.row-click:focus-visible{ outline:2px solid var(--teal); outline-offset:-2px; }
+  .row-chev{ display:inline-block; width:14px; margin-right:4px; color:var(--faint); transition:transform .2s ease; font-size:11px; }
+  tr.row-open .row-chev{ transform:rotate(90deg); color:var(--orange); }
+  tr.row-detail > td{ padding:0 12px 14px 12px; background:rgba(255,255,255,.05); }
+  .rd-box{ background:#0E1411; border:1px solid var(--line); border-radius:12px; padding:12px 14px; max-width:720px; }
+  .rd-head{ font-size:12px; color:var(--sub); margin-bottom:8px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  .rd-head b{ color:var(--ink); font-weight:600; }
+  .rd-tbl{ width:100%; border-collapse:collapse; font-size:12px; }
+  .rd-tbl th{ padding:5px 8px; font-size:11px; border-bottom:1px solid var(--line); }
+  .rd-tbl td{ padding:6px 8px; border-bottom:1px solid var(--line2); }
+  .rd-tbl tr:last-child td{ border-bottom:none; }
+  .rd-sisa{ font-weight:600; color:var(--gold, #E0B563); }
+  .rd-sisa.neg{ color:var(--red); }
+  .rd-bar{ height:4px; border-radius:99px; background:rgba(255,255,255,.08); margin-top:4px; overflow:hidden; min-width:60px; }
+  .rd-bar i{ display:block; height:100%; border-radius:99px; }
+  #rowPop{ position:fixed; z-index:900; display:none; pointer-events:none; width:min(420px, calc(100vw - 24px)); box-shadow:0 14px 40px rgba(0,0,0,.55); border-radius:12px; }
+  #rowPop .rd-box{ max-width:none; border-color:var(--border); background:#0F1612; }
+  @media(max-width:560px){ .rd-tbl .hide-sm{ display:none; } }
   .skeleton-line{
     height:14px; border-radius:6px; margin:8px auto; background:linear-gradient(90deg,#1E2521 25%,#2A322D 37%,#1E2521 63%);
     background-size:400% 100%; animation:shimmer 1.4s ease infinite;
@@ -2037,6 +2061,24 @@ function renderAkunSubView(){
   btnSaldo.onclick=()=>{ akunSaldoOnly=!akunSaldoOnly; if(akunSaldoOnly) akunAttnOnly=false; renderAkunSubView(); };
 }
 
+const expandedRows = new Set();
+function rowDetailHtml(table, r){
+  const items = table.groupNames.filter(n=>n!==table.totalName)
+    .map(n=>({name:n, g:r.groups[n]||{pagu:0,real:0,sisa:0,pct:0}})).filter(d=>d.g.pagu>0 || d.g.real>0);
+  const tot = r.groups[table.totalName] || {pagu:0,real:0,sisa:0,pct:0};
+  if(!items.length) return `<div class="rd-box"><div class="rd-head"><span>Tidak ada rincian per jenis belanja.</span></div></div>`;
+  return `<div class="rd-box">
+    <div class="rd-head"><span>Sisa anggaran per jenis belanja — <b>${r.entity}</b></span><span>Total sisa: <b class="rd-sisa${tot.sisa<0?" neg":""}">Rp ${formatCompact(tot.sisa)}</b></span></div>
+    <table class="rd-tbl">
+      <thead><tr><th>Jenis belanja</th><th class="num hide-sm">Pagu</th><th class="num hide-sm">Realisasi</th><th class="num">Sisa</th><th class="num">%</th></tr></thead>
+      <tbody>${items.map(({name,g})=>`<tr>
+        <td>${name}<div class="rd-bar"><i style="width:${Math.max(0,Math.min(100,g.pct))}%; background:${pctColor(g.pct)}"></i></div></td>
+        <td class="num hide-sm">${formatCompact(g.pagu)}</td>
+        <td class="num hide-sm">${formatCompact(g.real)}</td>
+        <td class="num rd-sisa${g.sisa<0?" neg":""}">${formatCompact(g.sisa)}</td>
+        <td class="num" style="color:${pctColor(g.pct)}">${g.pct.toFixed(2)}%</td></tr>`).join("")}</tbody>
+    </table></div>`;
+}
 function renderTable(table, group){
   document.getElementById("tableEntityLabel").textContent = table.entityLabel.replace("Kode | ","");
   document.getElementById("tableGroupLabel").textContent = group;
@@ -2046,22 +2088,57 @@ function renderTable(table, group){
 
   const rows=computeTableRows(table, group);
   const body=document.getElementById("tableBody");
+  hideRowPop();
   if(rows.length===0){
     body.innerHTML = `<tr><td colspan="6" class="empty-row">Tidak ada data yang cocok.</td></tr>`;
     return;
   }
-  body.innerHTML = rows.map(r=>`
-    <tr class="${isMakassarName(r.entity)?"row-hl":""}">
+  body.innerHTML = rows.map((r,i)=>{
+    const open = expandedRows.has(r.entity);
+    return `
+    <tr class="row-click ${isMakassarName(r.entity)?"row-hl":""} ${open?"row-open":""}" data-i="${i}" tabindex="0" aria-expanded="${open}">
       <td style="color:#8A968F">${r.rank ?? ""}</td>
-      <td>${r.entity}</td>
+      <td><span class="row-chev">›</span>${r.entity}</td>
       <td class="num">${formatCompact(r.m.pagu)}</td>
       <td class="num">${formatCompact(r.m.real)}</td>
       <td class="num">${formatCompact(r.m.sisa)}</td>
       <td class="num" style="font-weight:500; color:${pctColor(r.m.pct)}"><span style="display:inline-block; min-width:50px; text-align:right;">${r.m.pct.toFixed(2)}%</span>${r.rankBadge}</td>
-    </tr>`).join("");
+    </tr>${open ? `<tr class="row-detail"><td colspan="6">${rowDetailHtml(table, r)}</td></tr>` : ""}`;
+  }).join("");
+
+  const toggle=(tr)=>{
+    const r=rows[+tr.dataset.i]; if(!r) return;
+    if(expandedRows.has(r.entity)) expandedRows.delete(r.entity); else expandedRows.add(r.entity);
+    renderTable(table, group);
+  };
+  const canHover = window.matchMedia && window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+  body.querySelectorAll("tr.row-click").forEach(tr=>{
+    tr.onclick=()=>toggle(tr);
+    tr.onkeydown=(e)=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); toggle(tr); } };
+    if(canHover){
+      tr.onmouseenter=(e)=>{ const r=rows[+tr.dataset.i]; if(!r || expandedRows.has(r.entity)) return; showRowPop(rowDetailHtml(table, r), e); };
+      tr.onmousemove=(e)=>{ const r=rows[+tr.dataset.i]; if(r && !expandedRows.has(r.entity)) moveRowPop(e); };
+      tr.onmouseleave=hideRowPop;
+    }
+  });
 }
+function showRowPop(html, e){
+  const pop=document.getElementById("rowPop"); if(!pop) return;
+  pop.innerHTML=html; pop.style.display="block"; moveRowPop(e);
+}
+function moveRowPop(e){
+  const pop=document.getElementById("rowPop"); if(!pop || pop.style.display!=="block") return;
+  const pad=14, w=pop.offsetWidth, h=pop.offsetHeight;
+  let x=e.clientX+pad, y=e.clientY+pad;
+  if(x+w>window.innerWidth-8) x=Math.max(8, e.clientX-w-pad);
+  if(y+h>window.innerHeight-8) y=Math.max(8, e.clientY-h-pad);
+  pop.style.left=x+"px"; pop.style.top=y+"px";
+}
+function hideRowPop(){ const pop=document.getElementById("rowPop"); if(pop) pop.style.display="none"; }
+window.addEventListener("scroll", hideRowPop, {passive:true});
 
 </script>
+<div id="rowPop" aria-hidden="true"></div>
 <div class="toast-wrap" id="toastWrap"></div>
 </body>
 </html>
