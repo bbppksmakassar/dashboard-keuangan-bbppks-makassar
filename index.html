@@ -2108,7 +2108,7 @@ function renderTable(table, group){
 
   const toggle=(tr)=>{
     const r=rows[+tr.dataset.i]; if(!r) return;
-    if(expandedRows.has(r.entity)) expandedRows.delete(r.entity); else expandedRows.add(r.entity);
+    if(expandedRows.has(r.entity)) expandedRows.delete(r.entity); else { expandedRows.clear(); expandedRows.add(r.entity); }
     renderTable(table, group);
   };
   const canHover = window.matchMedia && window.matchMedia("(hover:hover) and (pointer:fine)").matches;
