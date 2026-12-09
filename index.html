@@ -379,6 +379,24 @@
   .hl-chip{ font-size:12px; color:var(--sub); border:1px solid var(--line); background:rgba(255,255,255,.03); border-radius:99px; padding:5px 12px; white-space:nowrap; }
   .hl-chip b{ color:var(--ink); font-weight:600; margin-left:4px; }
   @media(max-width:767px){ .hl-rank{ gap:12px; margin-bottom:16px; } .hl-rank-main{ width:100%; } }
+
+  /* ---- tata letak kartu sorotan: kiri = peringkat + angka utama, kanan = diagram batang vertikal ---- */
+  .hl-body{ display:grid; grid-template-columns:minmax(300px,390px) minmax(0,1fr); gap:34px; align-items:start; }
+  .hl-left, .hl-right{ min-width:0; }
+  .hl-right{ border-left:1px solid var(--line); padding-left:34px; }
+  .highlight .hl-rank{ flex-direction:column; align-items:stretch; gap:12px; margin:0 0 20px; }
+  .highlight .mini-grid{ grid-template-columns:1fr; gap:0; margin:0; padding:0; border:none; }
+  .highlight .mini{ flex-direction:row; align-items:center; justify-content:space-between; border-left:none; border-top:1px solid var(--line); padding:14px 2px; gap:12px; }
+  .highlight .mini .label{ margin:0; text-transform:none; letter-spacing:0; font-size:12.5px; color:var(--sub); }
+  .highlight .mini .value{ font-size:22px; text-align:right; }
+  .highlight .mini.mini-with-ring{ border-top:none; justify-content:flex-start; padding:0 2px 16px; }
+  .highlight .mini.mini-with-ring .label{ font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--faint); }
+  .highlight .hl-right .chart-card-head{ margin-bottom:6px; }
+  @media(max-width:899px){
+    .hl-body{ grid-template-columns:1fr; gap:22px; }
+    .hl-right{ border-left:none; padding-left:0; border-top:1px solid var(--line); padding-top:22px; }
+    .highlight .mini .value{ font-size:19px; }
+  }
   .skeleton-line{
     height:14px; border-radius:6px; margin:8px auto; background:linear-gradient(90deg,#1E2521 25%,#2A322D 37%,#1E2521 63%);
     background-size:400% 100%; animation:shimmer 1.4s ease infinite;
@@ -471,13 +489,19 @@
                 <a class="dl-btn" href="realisasi.pdf" download="realisasi.pdf" style="color:#E0994D; border-color:#E0994D55;" title="Unduh realisasi.pdf"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>Unduh PDF</a>
               </div>
             </div>
+            <div class="hl-body">
+            <div class="hl-left">
             <div class="hl-rank" id="highlightRank"></div>
             <div class="mini-grid" id="highlightMini"></div>
+            </div>
+            <div class="hl-right">
             <div id="highlightChartWrap">
               <div class="chart-card-head">
                 <span style="font-size:12px; font-weight:500; color:var(--sub);">Pagu vs Realisasi per jenis belanja</span>
               </div>
               <div class="chart-wrap"><canvas id="highlightChart"></canvas></div>
+            </div>
+            </div>
             </div>
           </div>
 
@@ -512,13 +536,19 @@
                 <a class="dl-btn" href="ikpa.pdf" download="ikpa.pdf" style="color:#4FB08A; border-color:#4FB08A55;" title="Unduh ikpa.pdf"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>Unduh PDF</a>
               </div>
             </div>
+            <div class="hl-body">
+            <div class="hl-left">
             <div class="hl-rank" id="ikpaRank"></div>
             <div class="mini-grid" id="ikpaMini"></div>
+            </div>
+            <div class="hl-right">
             <div id="ikpaBreakdownWrap">
               <div class="chart-card-head">
                 <span style="font-size:12px; font-weight:500; color:var(--sub);">Rincian komponen indikator</span>
               </div>
               <div class="chart-wrap"><canvas id="ikpaChart"></canvas></div>
+            </div>
+            </div>
             </div>
             <p style="font-size:11px; color:var(--faint); margin:14px 0 0;" id="ikpaSource"></p>
           </div>
@@ -559,12 +589,18 @@
               </div>
             </div>
             <p class="note" id="akunNote"></p>
+            <div class="hl-body">
+            <div class="hl-left">
             <div class="mini-grid" id="akunMini"></div>
+            </div>
+            <div class="hl-right">
             <div id="akunChartWrap">
               <div class="chart-card-head">
                 <span style="font-size:12px; font-weight:500; color:var(--sub);">Pagu vs Realisasi per jenis belanja</span>
               </div>
               <div class="chart-wrap"><canvas id="akunChart"></canvas></div>
+            </div>
+            </div>
             </div>
           </div>
 
@@ -624,6 +660,13 @@ Chart.defaults.plugins.tooltip.displayColors = false;
 function makeHGradient(ctx, chartArea, colorFrom, colorTo){
   if(!chartArea) return colorTo;
   const g = ctx.createLinearGradient(chartArea.left, 0, chartArea.right, 0);
+  g.addColorStop(0, colorFrom);
+  g.addColorStop(1, colorTo);
+  return g;
+}
+function makeVGradient(ctx, chartArea, colorFrom, colorTo){
+  if(!chartArea) return colorTo;
+  const g = ctx.createLinearGradient(0, chartArea.bottom, 0, chartArea.top);
   g.addColorStop(0, colorFrom);
   g.addColorStop(1, colorTo);
   return g;
@@ -1623,7 +1666,7 @@ function renderHighlight(table){
   if(data.length===0){ wrap.style.display="none"; return; }
   wrap.style.display="block";
   const canvas=document.getElementById("highlightChart");
-  canvas.parentElement.style.height = Math.max(220, data.length*86)+"px";
+  canvas.parentElement.style.height = "320px";
   if(highlightChartInstance) highlightChartInstance.destroy();
   highlightChartInstance = new Chart(canvas, {
     type:"bar",
@@ -1633,14 +1676,14 @@ function renderHighlight(table){
         {
           label:"Pagu",
           data: data.map(d=>d.Pagu),
-          backgroundColor:(ctx)=>makeHGradient(ctx.chart.ctx, ctx.chart.chartArea, "#232B26", "#3A433C"),
+          backgroundColor:(ctx)=>makeVGradient(ctx.chart.ctx, ctx.chart.chartArea, "#232B26", "#3A433C"),
           borderRadius:8, borderSkipped:false, barPercentage:0.8, categoryPercentage:0.8,
           datalabels:{ display:true, anchor:"end", align:"end", offset:4, color:"#9AA6A0", font:{size:10.5, weight:"600"}, formatter:(v)=> "Rp "+formatCompact(v) }
         },
         {
           label:"Realisasi",
           data: data.map(d=>d.Realisasi),
-          backgroundColor:(ctx)=>makeHGradient(ctx.chart.ctx, ctx.chart.chartArea, "#E0B563", ORANGE),
+          backgroundColor:(ctx)=>makeVGradient(ctx.chart.ctx, ctx.chart.chartArea, "#E0B563", ORANGE),
           borderRadius:8, borderSkipped:false, barPercentage:0.8, categoryPercentage:0.8,
           datalabels:{
             display:true, anchor:"end", align:"end", offset:4,
@@ -1652,17 +1695,16 @@ function renderHighlight(table){
     },
     options:{
       interaction:{ mode:"index", intersect:false },
-      indexAxis:"y",
       responsive:true, maintainAspectRatio:false,
-      layout:{ padding:{right:70} },
+      layout:{ padding:{top:26} },
       animation:{ duration:700, easing:"easeOutQuart" },
       plugins:{
         legend:{ position:"top", align:"end", labels:{ boxWidth:10, boxHeight:10, usePointStyle:true, pointStyle:"circle", font:{size:12}, color:"#DCE3DE" } },
         tooltip:{ mode:"index", intersect:false, filter:(item)=>item.datasetIndex===1, callbacks:{ label:(item)=>{ const d=data[item.dataIndex]; return `Sisa: ${formatFull(d.Pagu-d.Realisasi)}`; } } }
       },
       scales:{
-        x:{ ticks:{ font:{size:11}, color:"#B7C1BB", callback:(v)=>formatCompactAxis(v) }, grid:{ color:"#0D1210" }, border:{display:false} },
-        y:{ ticks:{ font:{size:11.5}, color:"#DCE3DE" }, grid:{ display:false }, border:{display:false} }
+        x:{ ticks:{ font:{size:11.5}, color:"#DCE3DE" }, grid:{ display:false }, border:{display:false} },
+        y:{ beginAtZero:true, grace:"6%", ticks:{ font:{size:11}, color:"#B7C1BB", callback:(v)=>formatCompactAxis(v) }, grid:{ color:"rgba(255,255,255,.06)" }, border:{display:false} }
       }
     }
   });
@@ -1723,9 +1765,9 @@ function renderIkpaHighlight(){
         backgroundColor: (ctx)=>{
           const v = breakdown[ctx.dataIndex] ? breakdown[ctx.dataIndex].value : 0;
           const c = ikpaColor(v);
-          return makeHGradient(ctx.chart.ctx, ctx.chart.chartArea, hexToRgba(c,0.55), c);
+          return makeVGradient(ctx.chart.ctx, ctx.chart.chartArea, hexToRgba(c,0.55), c);
         },
-        borderRadius:8, borderSkipped:false, barPercentage:0.6, categoryPercentage:0.8,
+        borderRadius:8, borderSkipped:false, barPercentage:0.5, categoryPercentage:0.8,
         datalabels:{
           display:true, anchor:"end", align:"end", offset:4,
           color:(ctx)=> ikpaColor(breakdown[ctx.dataIndex].value),
@@ -1735,17 +1777,16 @@ function renderIkpaHighlight(){
       }]
     },
     options:{
-      indexAxis:"y",
       responsive:true, maintainAspectRatio:false,
-      layout:{ padding:{right:36} },
+      layout:{ padding:{top:26} },
       animation:{ duration:700, easing:"easeOutQuart" },
       plugins:{
         legend:{display:false},
-        tooltip:{ callbacks:{ label:(item)=> fmt2(item.parsed.x) } }
+        tooltip:{ callbacks:{ label:(item)=> fmt2(item.parsed.y) } }
       },
       scales:{
-        x:{ min:0, max:100, ticks:{ font:{size:11}, color:"#B7C1BB" }, grid:{ color:"#0D1210" }, border:{display:false} },
-        y:{ ticks:{ font:{size:11.5}, color:"#DCE3DE" }, grid:{ display:false }, border:{display:false} }
+        x:{ ticks:{ font:{size:11.5}, color:"#DCE3DE" }, grid:{ display:false }, border:{display:false} },
+        y:{ min:0, max:100, ticks:{ font:{size:11}, color:"#B7C1BB" }, grid:{ color:"rgba(255,255,255,.06)" }, border:{display:false} }
       }
     }
   });
@@ -1909,32 +1950,32 @@ function renderAkunChart(){
   if(data.length===0){ wrap.style.display="none"; return; }
   wrap.style.display="block";
   const canvas=document.getElementById("akunChart");
-  canvas.parentElement.style.height = Math.max(220, data.length*86+50)+"px";
+  canvas.parentElement.style.height = "320px";
   if(akunChartInstance) akunChartInstance.destroy();
   akunChartInstance = new Chart(canvas, {
     type:"bar",
     data:{ labels:data.map(d=>d.name), datasets:[
       { label:"Pagu", data:data.map(d=>d.Pagu),
-        backgroundColor:(ctx)=>makeHGradient(ctx.chart.ctx, ctx.chart.chartArea, "#232B26", "#3A433C"),
+        backgroundColor:(ctx)=>makeVGradient(ctx.chart.ctx, ctx.chart.chartArea, "#232B26", "#3A433C"),
         borderRadius:8, borderSkipped:false, barPercentage:0.8, categoryPercentage:0.8,
         datalabels:{ display:true, anchor:"end", align:"end", offset:4, color:"#9AA6A0", font:{size:10.5, weight:"600"}, formatter:(v)=> "Rp "+formatCompact(v) } },
       { label:"Realisasi", data:data.map(d=>d.Realisasi),
-        backgroundColor:(ctx)=>makeHGradient(ctx.chart.ctx, ctx.chart.chartArea, "#E0B563", ORANGE),
+        backgroundColor:(ctx)=>makeVGradient(ctx.chart.ctx, ctx.chart.chartArea, "#E0B563", ORANGE),
         borderRadius:8, borderSkipped:false, barPercentage:0.8, categoryPercentage:0.8,
         datalabels:{ display:true, anchor:"end", align:"end", offset:4, color:"#F2C08C", font:{size:10.5, weight:"600"}, formatter:(v)=> "Rp "+formatCompact(v) } }
     ]},
     options:{
       interaction:{ mode:"index", intersect:false },
-      indexAxis:"y", responsive:true, maintainAspectRatio:false,
-      layout:{ padding:{right:70} },
+      responsive:true, maintainAspectRatio:false,
+      layout:{ padding:{top:26} },
       animation:{ duration:700, easing:"easeOutQuart" },
       plugins:{
         legend:{ position:"top", align:"end", labels:{ boxWidth:10, boxHeight:10, usePointStyle:true, pointStyle:"circle", font:{size:12}, color:"#DCE3DE" } },
         tooltip:{ mode:"index", intersect:false, filter:(item)=>item.datasetIndex===1, callbacks:{ label:(item)=>{ const d=data[item.dataIndex]; return `Sisa: ${formatFull(d.Pagu-d.Realisasi)}`; } } }
       },
       scales:{
-        x:{ ticks:{ font:{size:11}, color:"#B7C1BB", callback:(v)=>formatCompactAxis(v) }, grid:{ color:"#0D1210" }, border:{display:false} },
-        y:{ ticks:{ font:{size:11.5}, color:"#DCE3DE" }, grid:{ display:false }, border:{display:false} }
+        x:{ ticks:{ font:{size:11.5}, color:"#DCE3DE" }, grid:{ display:false }, border:{display:false} },
+        y:{ beginAtZero:true, grace:"6%", ticks:{ font:{size:11}, color:"#B7C1BB", callback:(v)=>formatCompactAxis(v) }, grid:{ color:"rgba(255,255,255,.06)" }, border:{display:false} }
       }
     }
   });
