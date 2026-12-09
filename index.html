@@ -397,6 +397,66 @@
     .hl-right{ border-left:none; padding-left:0; border-top:1px solid var(--line); padding-top:22px; }
     .highlight .mini .value{ font-size:19px; }
   }
+
+  /* ---- cincin persentase: elemen paling menonjol di kartu sorotan ---- */
+  .hl-left{ display:flex; flex-direction:column; }
+  .highlight .mini-grid{ order:1; }
+  .highlight .hl-rank{ order:2; margin:22px 0 0; }
+  .highlight .mini.mini-with-ring{ flex-direction:column; justify-content:center; align-items:center; text-align:center; gap:16px; padding:6px 0 26px; border-top:none; }
+  .highlight .mini.mini-with-ring > div:not(.ring-wrap){ display:flex; flex-direction:column; align-items:center; gap:6px; }
+  .highlight .mini.mini-with-ring .label{ font-size:12px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--sub); margin:0; }
+  .highlight .ring-wrap{ width:188px; height:188px; }
+  .highlight .ring-wrap::before{ content:""; position:absolute; top:-22px; right:-22px; bottom:-22px; left:-22px; border-radius:50%;
+    background:radial-gradient(circle, color-mix(in srgb, currentColor 30%, transparent) 0%, transparent 66%); animation:ringGlow 3.4s ease-in-out infinite; }
+  @keyframes ringGlow{ 0%,100%{ opacity:.55; transform:scale(.96); } 50%{ opacity:1; transform:scale(1.04); } }
+  .highlight .ring-wrap svg{ position:relative; width:188px; height:188px; filter:drop-shadow(0 0 9px color-mix(in srgb, currentColor 60%, transparent)); }
+  .highlight .ring-wrap .ring-value{ z-index:2; font-size:29px; font-weight:800; letter-spacing:-.025em; }
+  @media(max-width:899px){ .highlight .ring-wrap, .highlight .ring-wrap svg{ width:164px; height:164px; } .highlight .ring-wrap .ring-value{ font-size:25px; } }
+  @media(prefers-reduced-motion:reduce){ .highlight .ring-wrap::before{ animation:none; } }
+
+  /* ---- selisih ke peringkat atas / bawah ---- */
+  .hl-nb{ display:flex; flex-direction:column; gap:6px; font-size:12.5px; color:var(--sub); }
+  .hl-nb{ min-width:0; }
+  .hl-nb div{ display:flex; align-items:baseline; gap:6px; min-width:0; overflow:hidden; }
+  .hl-nb .ar{ flex-shrink:0; font-size:10px; }
+  .hl-nb .up .ar{ color:var(--orange); } .hl-nb .dn .ar{ color:var(--teal); }
+  .hl-nb .nm{ min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--faint); }
+  .hl-nb b{ color:var(--ink); font-weight:600; white-space:nowrap; }
+
+  /* ---- panel info tambahan di bawah diagram ---- */
+  .hl-panel{ margin-top:24px; padding-top:20px; border-top:1px solid var(--line); }
+  .hl-panel:empty{ display:none; }
+  .hl-ptitle{ font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--faint); margin-bottom:14px; display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+  .hl-ptitle span{ text-transform:none; letter-spacing:0; font-weight:400; }
+  .tg-row{ display:grid; grid-template-columns:86px 1fr auto; align-items:center; gap:14px; margin-bottom:14px; }
+  .tg-row:last-child{ margin-bottom:0; }
+  .tg-name{ font-size:13px; color:var(--ink); }
+  .tg-bar{ position:relative; height:9px; border-radius:99px; background:rgba(255,255,255,.08); }
+  .tg-fill{ height:100%; border-radius:99px; }
+  .tg-tick{ position:absolute; top:-5px; bottom:-5px; width:2px; background:#fff; opacity:.85; border-radius:2px; }
+  .tg-val{ font-size:12.5px; text-align:right; white-space:nowrap; }
+  .tg-val b{ font-weight:700; }
+  .tg-val small{ display:block; font-size:11px; color:var(--faint); }
+  .wk-row{ display:grid; grid-template-columns:1fr auto; gap:4px 14px; align-items:center; padding:11px 0; border-top:1px solid var(--line); }
+  .wk-row:first-of-type{ border-top:none; padding-top:0; }
+  .wk-name{ font-size:13px; color:var(--ink); }
+  .wk-name small{ color:var(--faint); font-size:11.5px; margin-left:6px; }
+  .wk-gain{ font-size:13px; font-weight:700; color:var(--teal); text-align:right; white-space:nowrap; }
+  .wk-bar{ grid-column:1 / -1; height:5px; border-radius:99px; background:rgba(255,255,255,.08); overflow:hidden; }
+  .wk-bar i{ display:block; height:100%; border-radius:99px; }
+  .hl-foot{ font-size:11px; color:var(--faint); margin-top:12px; line-height:1.5; }
+  .at-tiles{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+  .at-tile{ border:1px solid var(--line); border-radius:12px; padding:12px 14px; background:rgba(255,255,255,.025); }
+  .at-tile .k{ font-size:11.5px; color:var(--sub); margin-bottom:6px; }
+  .at-tile .n{ font-size:26px; font-weight:700; line-height:1.1; }
+  .at-tile .n small{ font-size:13px; font-weight:500; color:var(--sub); margin-left:4px; }
+  .at-tile .s{ font-size:11.5px; color:var(--faint); margin-top:4px; }
+  .at-tile.bad{ border-color:rgba(226,104,90,.4); background:rgba(226,104,90,.07); } .at-tile.bad .n{ color:var(--red); }
+  .at-tile.neg{ border-color:rgba(226,104,90,.25); } .at-tile.neg .n{ color:#F0907F; }
+  .at-tile.ok{ border-color:rgba(79,176,138,.4); background:rgba(79,176,138,.07); } .at-tile.ok .n{ color:var(--teal); }
+  .at-btn{ margin-top:14px; font:inherit; font-size:12.5px; font-weight:600; padding:8px 16px; border-radius:99px; border:1px solid rgba(224,181,99,.45); background:rgba(224,181,99,.08); color:var(--gold); cursor:pointer; }
+  .at-btn:hover{ background:rgba(224,181,99,.16); }
+  @media(max-width:560px){ .tg-row{ grid-template-columns:70px 1fr auto; gap:10px; } }
   .skeleton-line{
     height:14px; border-radius:6px; margin:8px auto; background:linear-gradient(90deg,#1E2521 25%,#2A322D 37%,#1E2521 63%);
     background-size:400% 100%; animation:shimmer 1.4s ease infinite;
@@ -501,6 +561,7 @@
               </div>
               <div class="chart-wrap"><canvas id="highlightChart"></canvas></div>
             </div>
+            <div class="hl-panel" id="highlightTarget"></div>
             </div>
             </div>
           </div>
@@ -548,6 +609,7 @@
               </div>
               <div class="chart-wrap"><canvas id="ikpaChart"></canvas></div>
             </div>
+            <div class="hl-panel" id="ikpaWeak"></div>
             </div>
             </div>
             <p style="font-size:11px; color:var(--faint); margin:14px 0 0;" id="ikpaSource"></p>
@@ -600,6 +662,7 @@
               </div>
               <div class="chart-wrap"><canvas id="akunChart"></canvas></div>
             </div>
+            <div class="hl-panel" id="akunAttnPanel"></div>
             </div>
             </div>
           </div>
@@ -733,7 +796,7 @@ function ringSVG(id, pct, color){
   const r=26, c=2*Math.PI*r;
   const offset = c - (Math.min(Math.max(pct,0),100)/100)*c;
   return `
-    <div class="ring-wrap">
+    <div class="ring-wrap" style="color:${color}">
       <svg width="64" height="64" viewBox="0 0 64 64">
         <circle cx="32" cy="32" r="${r}" fill="none" stroke="#2A322D" stroke-width="6"></circle>
         <circle id="${id}" cx="32" cy="32" r="${r}" fill="none" stroke="${color}" stroke-width="6"
@@ -1595,6 +1658,89 @@ function render(){
   else switchView("akun");
 }
 
+/* ---------- info tambahan kartu sorotan ---------- */
+function twFromPrinted(str){
+  const iso = idDateToIso(str); if(!iso) return null;
+  return Math.ceil(parseInt(iso.slice(5,7),10)/3);
+}
+const TW_ROMAN = ["I","II","III","IV"];
+const shortSatkerName = (n)=> String(n||"").split("|").pop().trim();
+function neighborsHtml(list, idx){
+  // list: [{name,val}] urut menurun; idx = posisi satker yang disorot (0 = peringkat 1)
+  const above = list[idx-1], below = list[idx+1], self = list[idx];
+  const line = (cls, arrow, text, name, rank)=> `<div class="${cls}"><span class="ar">${arrow}</span>${text}<span class="nm" title="${name}">#${rank} ${shortSatkerName(name)}</span></div>`;
+  let h = "";
+  if(above) h += line("up","▲",`Kurang <b>${fmt2(above.val-self.val)}</b> ke `, above.name, idx);
+  if(below) h += line("dn","▼",`Unggul <b>${fmt2(self.val-below.val)}</b> dari `, below.name, idx+2);
+  return h ? `<div class="hl-nb">${h}</div>` : "";
+}
+const REAL_TARGET_KEY = [[/pegawai/i,"51"],[/barang/i,"52"],[/modal/i,"53"],[/bansos/i,"57"]];
+function renderHighlightTarget(table, row){
+  const el = document.getElementById("highlightTarget"); if(!el) return;
+  const tw = twFromPrinted(table.printedDate);
+  if(!tw){ el.innerHTML = ""; return; }
+  const rows = table.groupNames.filter(n=>n!==table.totalName).map(n=>{
+    const k = REAL_TARGET_KEY.find(([re])=>re.test(n)); const t = k && ATTN_TARGETS[k[1]]; const g = row.groups[n];
+    return (t && g && g.pagu>0) ? { n, pct:g.pct, target:t.tw[tw-1] } : null;
+  }).filter(Boolean);
+  if(!rows.length){ el.innerHTML = ""; return; }
+  el.innerHTML = `<div class="hl-ptitle">Realisasi vs target triwulan ${TW_ROMAN[tw-1]}<span>garis putih = target</span></div>` +
+    rows.map(r=>{
+      const d = r.pct - r.target, ok = d>=0, col = ok ? "var(--teal)" : "var(--red)";
+      return `<div class="tg-row">
+        <div class="tg-name">${r.n}</div>
+        <div class="tg-bar"><div class="tg-fill" style="width:${Math.min(100,Math.max(0,r.pct))}%; background:${ok?TEAL:RED}"></div><div class="tg-tick" style="left:${r.target}%"></div></div>
+        <div class="tg-val"><b style="color:${col}">${fmt2(r.pct)}%</b><small>target ${r.target}% · <span style="color:${col}">${ok?"+":"−"}${fmt2(Math.abs(d))} poin</span></small></div>
+      </div>`;
+    }).join("");
+}
+function renderIkpaWeak(row){
+  const el = document.getElementById("ikpaWeak"); if(!el) return;
+  if(!row.indikator){ el.innerHTML = ""; return; }
+  const noOutput = row.indikator.some(d=> d.aspek==="hasil" && d.nilai===0);
+  const cand = row.indikator.filter(d=> !(d.aspek==="hasil" && d.nilai===0)).map(d=>({ ...d, gain:(100-d.nilai)*d.bobot/100 }))
+    .filter(d=>d.gain>0.004).sort((a,b)=>b.gain-a.gain).slice(0,3);
+  const maxGain = cand.length ? cand[0].gain : 1;
+  el.innerHTML = `<div class="hl-ptitle">Indikator yang bisa ditingkatkan<span>potensi tambahan poin</span></div>` +
+    (cand.length ? cand.map(d=>`<div class="wk-row">
+        <div class="wk-name">${d.nama}<small>nilai ${fmt2(d.nilai)} · bobot ${d.bobot}</small></div>
+        <div class="wk-gain">+${fmt2(d.gain)} poin</div>
+        <div class="wk-bar"><i style="width:${Math.max(8,d.gain/maxGain*100)}%; background:${ikpaColor(d.nilai)}"></i></div>
+      </div>`).join("") : `<div class="hl-foot" style="margin-top:0">Semua indikator yang sudah tersedia bernilai 100.</div>`) +
+    `<div class="hl-foot">Potensi = (100 − nilai) × bobot ÷ 100.${noOutput ? " Capaian Output belum tersedia pada periode ini sehingga tidak dihitung." : ""}</div>`;
+}
+function renderAkunAttnPanel(){
+  const el = document.getElementById("akunAttnPanel"); if(!el) return;
+  if(!akunData || !akunData.subRows || !akunData.subRows.length){ el.innerHTML = ""; return; }
+  const tw = currentTriwulan();
+  const below=[], neg=[];
+  akunData.subRows.forEach(it=>{
+    if(it.sisa<0) neg.push(it);
+    else if(attnLevel(it.pct, it.sisa, it.pagu, it.akunKode)===2) below.push(it);
+  });
+  const sum = (a)=> a.reduce((x,it)=>x+it.sisa,0);
+  const nSub = new Set([...below,...neg].map(it=>it.groupLabel)).size;
+  const twLabel = tw ? `triwulan ${TW_ROMAN[tw-1]}` : "target triwulan";
+  if(!below.length && !neg.length){
+    el.innerHTML = `<div class="hl-ptitle">Perlu perhatian<span>${twLabel}</span></div>
+      <div class="at-tiles"><div class="at-tile ok" style="grid-column:1/-1"><div class="k">Semua item sesuai target</div><div class="n">0<small>item di bawah target</small></div><div class="s">tidak ada item bersisa negatif</div></div></div>`;
+    return;
+  }
+  el.innerHTML = `<div class="hl-ptitle">Perlu perhatian<span>${twLabel} · ${nSub} sub komponen terdampak</span></div>
+    <div class="at-tiles">
+      <div class="at-tile bad"><div class="k">Di bawah target</div><div class="n">${below.length}<small>item</small></div><div class="s">sisa Rp ${formatCompact(sum(below))}</div></div>
+      <div class="at-tile neg"><div class="k">Sisa negatif</div><div class="n">${neg.length}<small>item</small></div><div class="s">${neg.length ? "kelebihan Rp "+formatCompact(Math.abs(sum(neg))) : "tidak ada"}</div></div>
+    </div>
+    <button type="button" class="at-btn" id="akunAttnGo">Lihat ${below.length+neg.length} item di daftar →</button>`;
+  const btn = document.getElementById("akunAttnGo");
+  if(btn) btn.onclick = ()=>{
+    akunAttnOnly = true; akunSaldoOnly = false; akunSubSearch = "";
+    const inp = document.getElementById("akunSubSearchInput"); if(inp) inp.value = "";
+    renderAkunSubView();
+    const card = document.getElementById("akunSubTableCard");
+    if(card) card.scrollIntoView({ behavior:"smooth", block:"start" });
+  };
+}
 function hlRankMain(rank, total, basis, badgeHtml){
   return `<div class="hl-rank-main">
     <div class="hl-rank-no"><small>#</small>${rank}</div>
@@ -1612,13 +1758,16 @@ function renderHighlightRank(table, row, stats, group){
     return sorted.findIndex(r=>r.entity===row.entity)+1;
   };
   const yRanks = getYesterdayRealisasiRanks(table.totalName);
+  const sortedAll=[...table.rows].sort((a,b)=> ((b.groups[table.totalName]||{}).pct||0) - ((a.groups[table.totalName]||{}).pct||0));
   const badge = rankChangeBadgeHtml(row.entity, stats.rank, yRanks);
   const chips = table.groupNames.filter(n=>n!==table.totalName)
     .filter(n=> ((row.groups[n]||{}).pagu||0) > 0)
     .map(n=> `<span class="hl-chip">${n}<b>#${rankOf(n)}</b></span>`).join("");
   el.innerHTML = hlRankMain(stats.rank, stats.total, "berdasarkan % realisasi total", badge)
     + `<div class="hl-rank-avg">Rata-rata semua satker <b>${fmt2(stats.nationalAvgPct)}%</b><br>BBPPKS Makassar ${hlDiffHtml(stats.pct-stats.nationalAvgPct," poin")}</div>`
-    + (chips ? `<div class="hl-chips" title="Peringkat per jenis belanja">${chips}</div>` : "");
+    + (chips ? `<div class="hl-chips" title="Peringkat per jenis belanja">${chips}</div>` : "")
+    + neighborsHtml(sortedAll.map(r=>({name:r.entity, val:(r.groups[table.totalName]||{}).pct||0})), stats.rank-1);
+  renderHighlightTarget(table, row);
 }
 function renderIkpaRank(row){
   const el=document.getElementById("ikpaRank"); if(!el) return;
@@ -1628,7 +1777,9 @@ function renderIkpaRank(row){
   const badge = rankChangeBadgeHtml(row.uraian, rank, getYesterdayIkpaRanks());
   el.innerHTML = hlRankMain(rank, total, "berdasarkan Nilai Akhir IKPA", badge)
     + `<div class="hl-rank-avg">Rata-rata semua satker <b>${fmt2(avg)}</b><br>BBPPKS Makassar ${hlDiffHtml(row.nilaiAkhir-avg,"")}</div>`
-    + `<div class="hl-chips"><span class="hl-chip">Nilai tertinggi<b>${fmt2(sorted[0].nilaiAkhir)}</b></span><span class="hl-chip">Nilai terendah<b>${fmt2(sorted[total-1].nilaiAkhir)}</b></span></div>`;
+    + `<div class="hl-chips"><span class="hl-chip">Nilai tertinggi<b>${fmt2(sorted[0].nilaiAkhir)}</b></span><span class="hl-chip">Nilai terendah<b>${fmt2(sorted[total-1].nilaiAkhir)}</b></span></div>`
+    + neighborsHtml(sorted.map(r=>({name:r.uraian, val:r.nilaiAkhir})), rank-1);
+  renderIkpaWeak(row);
 }
 function renderHighlight(table){
   const card=document.getElementById("highlightCard");
@@ -1932,6 +2083,7 @@ function renderAkunView(){
   animateNumberText(document.getElementById("akSisa"), gt.sisa, {format:rupiahFmt});
   animateRing("akRing", gt.pct, pctColor(gt.pct));
   renderAkunChart();
+  renderAkunAttnPanel();
 }
 
 const JENIS_BELANJA = {"51":"Belanja Pegawai","52":"Belanja Barang","53":"Belanja Modal","54":"Belanja Bunga","55":"Belanja Subsidi","56":"Belanja Hibah","57":"Belanja Bantuan Sosial","58":"Belanja Lain-lain"};
