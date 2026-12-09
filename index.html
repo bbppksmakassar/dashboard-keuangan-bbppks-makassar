@@ -461,22 +461,21 @@
   @media(max-width:560px){ .tg-row{ grid-template-columns:70px 1fr auto; gap:10px; } }
 
   /* ---- daftar satker IKPA: kolom kiri (No + Nama) dirapikan ---- */
-  #ikpaTableCard th.no-col, #ikpaTableCard td:first-child{ width:44px; min-width:44px; text-align:center; padding-left:6px; padding-right:6px; }
+  #ikpaTableCard th.no-col, #ikpaTableCard #ikpaTableBody > tr:not(.row-detail) > td:first-child{ width:44px; min-width:44px; text-align:center; padding-left:6px; padding-right:6px; }
   #ikpaTableCard th.nm-col{ padding-left:32px; }
   #ikpaTableCard td.nm-cell{ min-width:230px; }
   #ikpaTableCard .nm-wrap{ display:flex; align-items:flex-start; gap:8px; }
   #ikpaTableCard .row-chev{ flex:0 0 12px; width:12px; margin:2px 0 0; text-align:center; line-height:1.3; }
   #ikpaTableCard .nm-text{ flex:1; min-width:0; line-height:1.4; font-weight:500; }
-  #ikpaTableCard td:nth-child(2){ padding-left:12px; }
+  #ikpaTableCard #ikpaTableBody > tr:not(.row-detail) > td:nth-child(2){ padding-left:12px; }
   #ikpaTableCard tr.row-hl td:nth-child(2) .nm-text{ font-weight:700; }
   @media(max-width:767px){
     /* No dan Nama tetap terlihat saat tabel digeser ke samping */
-    #ikpaTableCard th.no-col, #ikpaTableCard td:first-child{ position:sticky; left:0; z-index:2; background-color:var(--surface); }
+    #ikpaTableCard th.no-col, #ikpaTableCard #ikpaTableBody > tr:not(.row-detail) > td:first-child{ position:sticky; left:0; z-index:2; background-color:var(--surface); }
     #ikpaTableCard th.nm-col, #ikpaTableCard td.nm-cell{ position:sticky; left:44px; z-index:2; background-color:var(--surface); box-shadow:6px 0 8px -6px rgba(0,0,0,.6); }
     #ikpaTableCard td.nm-cell{ min-width:190px; max-width:190px; }
     #ikpaTableCard tr.row-hl.ik td:nth-child(-n+2){ background-image:linear-gradient(rgba(79,176,138,.14),rgba(79,176,138,.14)); }
     #ikpaTableCard tr.row-open td:nth-child(-n+2){ background-image:linear-gradient(rgba(255,255,255,.05),rgba(255,255,255,.05)); }
-    #ikpaTableCard tr.row-detail td{ position:static; box-shadow:none; max-width:none; }
   }
   .skeleton-line{
     height:14px; border-radius:6px; margin:8px auto; background:linear-gradient(90deg,#1E2521 25%,#2A322D 37%,#1E2521 63%);
