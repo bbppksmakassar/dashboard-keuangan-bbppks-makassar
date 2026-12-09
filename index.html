@@ -333,6 +333,52 @@
   .rd-bar{ height:4px; border-radius:99px; background:rgba(255,255,255,.08); margin-top:4px; overflow:hidden; min-width:60px; }
   .rd-bar i{ display:block; height:100%; border-radius:99px; }
   @media(max-width:560px){ .rd-tbl .hide-sm{ display:none; } }
+
+  /* ---- kartu sorotan (BBPPKS Makassar): desain ulang ---- */
+  .highlight{ --hl:#E0994D; --hl-rgb:224,153,77; position:relative; overflow:hidden; padding:26px 30px; border-radius:16px;
+    background:radial-gradient(ellipse 55% 95% at 100% 0%, rgba(var(--hl-rgb),.15), transparent 65%),
+               linear-gradient(160deg, rgba(var(--hl-rgb),.07), transparent 42%), var(--surface);
+    border:1px solid rgba(var(--hl-rgb),.28); box-shadow:0 10px 34px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.04); }
+  .highlight::before{ content:""; position:absolute; left:0; top:24px; bottom:24px; width:3px; border-radius:0 3px 3px 0; background:var(--hl); }
+  .highlight:hover{ transform:none; box-shadow:0 10px 34px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.04); }
+  .highlight .card-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:22px; }
+  .hl-eyebrow{ display:inline-flex; align-items:center; gap:7px; font-size:11px; font-weight:600; letter-spacing:.09em; text-transform:uppercase; color:var(--hl); margin-bottom:7px; }
+  .hl-name{ font-size:20px; font-weight:600; line-height:1.3; color:var(--ink); max-width:660px; }
+  .highlight .badge{ background:rgba(255,255,255,.06) !important; color:var(--sub) !important; }
+  .highlight .mini-grid{ display:grid; grid-template-columns:minmax(220px,280px) repeat(3,1fr); gap:0; align-items:stretch; margin-bottom:26px; padding:22px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+  .highlight .mini{ background:transparent; box-shadow:none; border-radius:0; padding:2px 24px; border-left:1px solid var(--line); display:flex; flex-direction:column; justify-content:center; }
+  .highlight .mini .label{ font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--faint); margin-bottom:8px; }
+  .highlight .mini .value{ font-size:26px; line-height:1.1; }
+  .highlight .mini.mini-with-ring{ order:-1; border-left:none; padding-left:0; flex-direction:row; align-items:center; justify-content:flex-start; gap:16px; }
+  .highlight .mini.mini-with-ring .label{ margin-bottom:4px; }
+  .highlight .ring-wrap{ width:88px; height:88px; }
+  .highlight .ring-wrap svg{ width:88px; height:88px; }
+  .highlight .ring-value{ font-size:14.5px; }
+  .highlight .chart-card-head span{ font-size:11px !important; font-weight:600 !important; letter-spacing:.08em; text-transform:uppercase; color:var(--faint) !important; }
+  @media(max-width:767px){
+    .highlight{ padding:22px 18px 20px 22px; }
+    .hl-name{ font-size:17px; }
+    .highlight .mini-grid{ grid-template-columns:1fr; padding:4px 0; }
+    .highlight .mini{ flex-direction:row; align-items:center; justify-content:space-between; border-left:none; border-top:1px solid var(--line); padding:13px 2px; gap:12px; }
+    .highlight .mini .label{ margin:0; text-transform:none; letter-spacing:0; font-size:12.5px; }
+    .highlight .mini .value{ font-size:19px; text-align:right; }
+    .highlight .mini.mini-with-ring{ border-top:none; justify-content:flex-start; padding:12px 2px 14px; }
+  }
+
+  .hl-rank{ display:flex; flex-wrap:wrap; align-items:center; gap:12px 22px; margin:-4px 0 22px; }
+  .hl-rank:empty{ display:none; }
+  .hl-rank-main{ display:flex; align-items:center; gap:12px; background:rgba(var(--hl-rgb),.10); border:1px solid rgba(var(--hl-rgb),.32); border-radius:12px; padding:9px 18px 9px 14px; }
+  .hl-rank-no{ font-size:32px; font-weight:700; line-height:1; color:var(--hl); letter-spacing:-.02em; }
+  .hl-rank-no small{ font-size:16px; font-weight:600; margin-right:1px; opacity:.8; }
+  .hl-rank-txt{ font-size:13px; font-weight:600; color:var(--ink); line-height:1.35; }
+  .hl-rank-txt span{ display:block; font-size:11.5px; font-weight:400; color:var(--faint); }
+  .hl-rank-avg{ font-size:12.5px; color:var(--sub); line-height:1.5; }
+  .hl-rank-avg b{ color:var(--ink); font-weight:600; }
+  .hl-rank-avg .up{ color:var(--teal); font-weight:600; } .hl-rank-avg .down{ color:var(--red); font-weight:600; }
+  .hl-chips{ display:flex; flex-wrap:wrap; gap:8px; }
+  .hl-chip{ font-size:12px; color:var(--sub); border:1px solid var(--line); background:rgba(255,255,255,.03); border-radius:99px; padding:5px 12px; white-space:nowrap; }
+  .hl-chip b{ color:var(--ink); font-weight:600; margin-left:4px; }
+  @media(max-width:767px){ .hl-rank{ gap:12px; margin-bottom:16px; } .hl-rank-main{ width:100%; } }
   .skeleton-line{
     height:14px; border-radius:6px; margin:8px auto; background:linear-gradient(90deg,#1E2521 25%,#2A322D 37%,#1E2521 63%);
     background-size:400% 100%; animation:shimmer 1.4s ease infinite;
@@ -414,17 +460,18 @@
     <div class="app-shell">
       <div class="main-panel">
         <div id="realisasiView">
-          <div class="highlight" id="highlightCard" style="display:none;">
-            <div class="card-head" style="margin-bottom:18px;">
-              <div class="card-title">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#E0994D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>
-                Sorotan: <span id="highlightName"></span>
+          <div class="highlight" id="highlightCard" style="display:none; --hl:#E0994D; --hl-rgb:224,153,77;">
+            <div class="card-head">
+              <div class="hl-title">
+                <div class="hl-eyebrow"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>Sorotan · Realisasi Anggaran</div>
+                <div class="hl-name"><span id="highlightName"></span></div>
               </div>
               <div style="display:flex; align-items:center; gap:6px;">
                 <div class="badge" id="highlightDateBadge" style="background:var(--chip); color:var(--sub); display:none;"></div>
                 <a class="dl-btn" href="realisasi.pdf" download="realisasi.pdf" style="color:#E0994D; border-color:#E0994D55;" title="Unduh realisasi.pdf"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>Unduh PDF</a>
               </div>
             </div>
+            <div class="hl-rank" id="highlightRank"></div>
             <div class="mini-grid" id="highlightMini"></div>
             <div id="highlightChartWrap">
               <div class="chart-card-head">
@@ -454,17 +501,18 @@
         </div>
 
         <div id="ikpaView" style="display:none;">
-          <div class="highlight" id="ikpaCard" style="display:none; border-color: rgba(79,176,138,.25);">
-            <div class="card-head" style="margin-bottom:18px;">
-              <div class="card-title">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#4FB08A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"></path><path d="M18 20V4"></path><path d="M6 20v-4"></path></svg>
-                Sorotan Nilai IKPA — <span id="ikpaName"></span>
+          <div class="highlight" id="ikpaCard" style="display:none; --hl:#4FB08A; --hl-rgb:79,176,138;">
+            <div class="card-head">
+              <div class="hl-title">
+                <div class="hl-eyebrow"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"></path><path d="M18 20V4"></path><path d="M6 20v-4"></path></svg>Sorotan · Nilai IKPA</div>
+                <div class="hl-name"><span id="ikpaName"></span></div>
               </div>
               <div style="display:flex; align-items:center; gap:6px;">
                 <div class="badge" id="ikpaDateBadge" style="background:var(--chip); color:var(--sub); display:none;"></div>
                 <a class="dl-btn" href="ikpa.pdf" download="ikpa.pdf" style="color:#4FB08A; border-color:#4FB08A55;" title="Unduh ikpa.pdf"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>Unduh PDF</a>
               </div>
             </div>
+            <div class="hl-rank" id="ikpaRank"></div>
             <div class="mini-grid" id="ikpaMini"></div>
             <div id="ikpaBreakdownWrap">
               <div class="chart-card-head">
@@ -499,11 +547,11 @@
         </div>
 
         <div id="akunView" style="display:none;">
-          <div class="highlight" id="akunCard" style="display:none; border-color: rgba(224,181,99,.25);">
-            <div class="card-head" style="margin-bottom:2px;">
-              <div class="card-title">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#E0B563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"></path></svg>
-                Ketersediaan Dana — <span id="akunSatkerName"></span>
+          <div class="highlight" id="akunCard" style="display:none; --hl:#E0B563; --hl-rgb:224,181,99;">
+            <div class="card-head">
+              <div class="hl-title">
+                <div class="hl-eyebrow"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"></path></svg>Sorotan · Ketersediaan Dana (FA Detail)</div>
+                <div class="hl-name"><span id="akunSatkerName"></span></div>
               </div>
               <div style="display:flex; align-items:center; gap:6px;">
                 <div class="badge" id="akunPrintedDateBadge" style="background:var(--chip); color:var(--sub); display:none;"></div>
@@ -586,12 +634,23 @@ function hexToRgba(hex, alpha){
   return `rgba(${r},${g},${b},${alpha})`;
 }
 
-function formatCompact(n){
+// Angka tampilan: koma sebagai pemisah desimal, selalu 2 angka di belakang koma (contoh 77,23)
+function fmtN(n, d){ return Number(n).toLocaleString("id-ID",{minimumFractionDigits:d, maximumFractionDigits:d}); }
+function fmt2(n){ return fmtN(n,2); }
+function formatCompactAxis(n){
   if(n===undefined||n===null||Number.isNaN(n)) return "-";
   const abs=Math.abs(n);
   if(abs>=1e12) return (n/1e12).toLocaleString("id-ID",{maximumFractionDigits:2})+" T";
   if(abs>=1e9) return (n/1e9).toLocaleString("id-ID",{maximumFractionDigits:2})+" M";
   if(abs>=1e6) return (n/1e6).toLocaleString("id-ID",{maximumFractionDigits:1})+" Jt";
+  return n.toLocaleString("id-ID");
+}
+function formatCompact(n){
+  if(n===undefined||n===null||Number.isNaN(n)) return "-";
+  const abs=Math.abs(n);
+  if(abs>=1e12) return (n/1e12).toLocaleString("id-ID",{minimumFractionDigits:2,maximumFractionDigits:2})+" T";
+  if(abs>=1e9) return (n/1e9).toLocaleString("id-ID",{minimumFractionDigits:2,maximumFractionDigits:2})+" M";
+  if(abs>=1e6) return (n/1e6).toLocaleString("id-ID",{minimumFractionDigits:2,maximumFractionDigits:2})+" Jt";
   return n.toLocaleString("id-ID");
 }
 function formatFull(n){
@@ -619,9 +678,9 @@ function animateNumberText(el, endValue, opts={}){
     const t = Math.min(1, (now-startTime)/duration);
     const eased = 1 - Math.pow(1-t, 3);
     const val = endValue*eased;
-    el.textContent = format ? format(val) : val.toFixed(decimals);
+    el.textContent = format ? format(val) : fmtN(val,decimals);
     if(t<1) requestAnimationFrame(tick);
-    else el.textContent = format ? format(endValue) : endValue.toFixed(decimals);
+    else el.textContent = format ? format(endValue) : fmtN(endValue,decimals);
   }
   requestAnimationFrame(tick);
 }
@@ -649,7 +708,7 @@ function animateRing(id, pct, color){
   requestAnimationFrame(()=>{
     circle.style.strokeDashoffset = (c - (Math.min(Math.max(pct,0),100)/100)*c).toFixed(1);
   });
-  if(valEl){ valEl.style.color = color; animateNumberText(valEl, pct, {decimals:0, format:(v)=>Math.round(v)+"%"}); }
+  if(valEl){ valEl.style.color = color; animateNumberText(valEl, pct, {decimals:2, format:(v)=>fmt2(v)+"%"}); }
 }
 
 /* ---------- toast ---------- */
@@ -763,7 +822,7 @@ function renderTrendBadge(elId, todayValue, yesterdayValue, label){
   const diff = todayValue - yesterdayValue;
   if(Math.abs(diff)<0.005){ el.innerHTML = `<span class="trend-badge trend-flat" style="${badgeStyle}">→ Tetap dari ${label}</span>`; return; }
   const up = diff>0;
-  el.innerHTML = `<span class="trend-badge ${up?"trend-up":"trend-down"}" style="${badgeStyle}">${up?"▲":"▼"} ${Math.abs(diff).toFixed(2)} dari ${label}</span>`;
+  el.innerHTML = `<span class="trend-badge ${up?"trend-up":"trend-down"}" style="${badgeStyle}">${up?"▲":"▼"} ${fmt2(Math.abs(diff))} dari ${label}</span>`;
 }
 function parsePercentCell(v,pagu,real){
   if(typeof v==="number" && !Number.isNaN(v)) return v<=1.5? v*100 : v;
@@ -1493,6 +1552,41 @@ function render(){
   else switchView("akun");
 }
 
+function hlRankMain(rank, total, basis, badgeHtml){
+  return `<div class="hl-rank-main">
+    <div class="hl-rank-no"><small>#</small>${rank}</div>
+    <div class="hl-rank-txt">Peringkat ${rank} dari ${total} satker${badgeHtml||""}<span>${basis}</span></div>
+  </div>`;
+}
+function hlDiffHtml(d, suffix){
+  const cls = d>=0 ? "up" : "down";
+  return `<span class="${cls}">${d>=0?"+":"−"}${fmt2(Math.abs(d))}${suffix}</span>`;
+}
+function renderHighlightRank(table, row, stats, group){
+  const el=document.getElementById("highlightRank"); if(!el) return;
+  const rankOf = (g)=>{
+    const sorted=[...table.rows].sort((a,b)=> ((b.groups[g]||{}).pct||0) - ((a.groups[g]||{}).pct||0));
+    return sorted.findIndex(r=>r.entity===row.entity)+1;
+  };
+  const yRanks = getYesterdayRealisasiRanks(table.totalName);
+  const badge = rankChangeBadgeHtml(row.entity, stats.rank, yRanks);
+  const chips = table.groupNames.filter(n=>n!==table.totalName)
+    .filter(n=> ((row.groups[n]||{}).pagu||0) > 0)
+    .map(n=> `<span class="hl-chip">${n}<b>#${rankOf(n)}</b></span>`).join("");
+  el.innerHTML = hlRankMain(stats.rank, stats.total, "berdasarkan % realisasi total", badge)
+    + `<div class="hl-rank-avg">Rata-rata semua satker <b>${fmt2(stats.nationalAvgPct)}%</b><br>BBPPKS Makassar ${hlDiffHtml(stats.pct-stats.nationalAvgPct," poin")}</div>`
+    + (chips ? `<div class="hl-chips" title="Peringkat per jenis belanja">${chips}</div>` : "");
+}
+function renderIkpaRank(row){
+  const el=document.getElementById("ikpaRank"); if(!el) return;
+  const sorted=IKPA_DATA.slice().sort((a,b)=> b.nilaiAkhir-a.nilaiAkhir);
+  const rank=sorted.findIndex(r=>r.uraian===row.uraian)+1, total=sorted.length;
+  const avg=IKPA_DATA.reduce((sum,r)=>sum+r.nilaiAkhir,0)/total;
+  const badge = rankChangeBadgeHtml(row.uraian, rank, getYesterdayIkpaRanks());
+  el.innerHTML = hlRankMain(rank, total, "berdasarkan Nilai Akhir IKPA", badge)
+    + `<div class="hl-rank-avg">Rata-rata semua satker <b>${fmt2(avg)}</b><br>BBPPKS Makassar ${hlDiffHtml(row.nilaiAkhir-avg,"")}</div>`
+    + `<div class="hl-chips"><span class="hl-chip">Nilai tertinggi<b>${fmt2(sorted[0].nilaiAkhir)}</b></span><span class="hl-chip">Nilai terendah<b>${fmt2(sorted[total-1].nilaiAkhir)}</b></span></div>`;
+}
 function renderHighlight(table){
   const card=document.getElementById("highlightCard");
   const row=findMakassar(table);
@@ -1508,6 +1602,7 @@ function renderHighlight(table){
     hlDateBadge.style.display = "none";
   }
 
+  renderHighlightRank(table, row, stats, selectedGroup||table.totalName);
   document.getElementById("highlightMini").innerHTML = `
     <div class="mini"><div class="label">Pagu</div><div class="value serif" id="hlPagu">Rp 0</div></div>
     <div class="mini"><div class="label">Realisasi</div><div class="value serif" id="hlReal">Rp 0</div></div>
@@ -1566,7 +1661,7 @@ function renderHighlight(table){
         tooltip:{ mode:"index", intersect:false, filter:(item)=>item.datasetIndex===1, callbacks:{ label:(item)=>{ const d=data[item.dataIndex]; return `Sisa: ${formatFull(d.Pagu-d.Realisasi)}`; } } }
       },
       scales:{
-        x:{ ticks:{ font:{size:11}, color:"#B7C1BB", callback:(v)=>formatCompact(v) }, grid:{ color:"#0D1210" }, border:{display:false} },
+        x:{ ticks:{ font:{size:11}, color:"#B7C1BB", callback:(v)=>formatCompactAxis(v) }, grid:{ color:"#0D1210" }, border:{display:false} },
         y:{ ticks:{ font:{size:11.5}, color:"#DCE3DE" }, grid:{ display:false }, border:{display:false} }
       }
     }
@@ -1591,6 +1686,7 @@ function renderIkpaHighlight(){
     ikDateBadge.style.display = "none";
   }
 
+  renderIkpaRank(row);
   document.getElementById("ikpaMini").innerHTML = `
     <div class="mini"><div class="label">Kualitas Perencanaan Anggaran</div><div class="value serif" id="ikPerenc" style="color:${ikpaColor(row.perencanaan)}">0</div></div>
     <div class="mini"><div class="label">Kualitas Pelaksanaan Anggaran</div><div class="value serif" id="ikPelaks" style="color:${ikpaColor(row.pelaksanaan)}">0</div></div>
@@ -1634,7 +1730,7 @@ function renderIkpaHighlight(){
           display:true, anchor:"end", align:"end", offset:4,
           color:(ctx)=> ikpaColor(breakdown[ctx.dataIndex].value),
           font:{size:11, weight:"700"},
-          formatter:(v)=> v.toFixed(2)
+          formatter:(v)=> fmt2(v)
         }
       }]
     },
@@ -1645,7 +1741,7 @@ function renderIkpaHighlight(){
       animation:{ duration:700, easing:"easeOutQuart" },
       plugins:{
         legend:{display:false},
-        tooltip:{ callbacks:{ label:(item)=> item.parsed.x.toFixed(2) } }
+        tooltip:{ callbacks:{ label:(item)=> fmt2(item.parsed.x) } }
       },
       scales:{
         x:{ min:0, max:100, ticks:{ font:{size:11}, color:"#B7C1BB" }, grid:{ color:"#0D1210" }, border:{display:false} },
@@ -1668,7 +1764,7 @@ function ikpaDetailHtml(r, rank){
     {nama:"Kualitas Hasil Pelaksanaan", k:"hasil"},
   ];
   const avgAkhir = avg("nilaiAkhir");
-  const selisih = (v,a)=>{ const d=v-a; return `<span style="color:${d<0?"var(--red)":"var(--teal)"}">${d>0?"+":""}${d.toFixed(2)}</span>`; };
+  const selisih = (v,a)=>{ const d=v-a; return `<span style="color:${d<0?"var(--red)":"var(--teal)"}">${d>0?"+":""}${fmt2(d)}</span>`; };
   if(r.indikator){
     return `<div class="rd-box">
     <div class="rd-head"><span>Indikator turunan — <b>${r.uraian}</b></span><span>Peringkat <b>${rank||"-"}</b> dari ${n} · ${ikpaCatPill(r.nilaiAkhir)}</span></div>
@@ -1680,12 +1776,12 @@ function ikpaDetailHtml(r, rank){
       <thead><tr><th>Aspek</th><th class="num">Nilai</th><th class="num hide-sm">Rata-rata satker</th><th class="num">Selisih</th></tr></thead>
       <tbody>${aspek.map(a=>`<tr>
         <td>${a.nama}<div class="rd-bar"><i style="width:${Math.max(0,Math.min(100,r[a.k]))}%; background:${ikpaColor(r[a.k])}"></i></div></td>
-        <td class="num" style="font-weight:600; color:${ikpaColor(r[a.k])}">${r[a.k].toFixed(2)}</td>
-        <td class="num hide-sm">${avg(a.k).toFixed(2)}</td>
+        <td class="num" style="font-weight:600; color:${ikpaColor(r[a.k])}">${fmt2(r[a.k])}</td>
+        <td class="num hide-sm">${fmt2(avg(a.k))}</td>
         <td class="num">${selisih(r[a.k], avg(a.k))}</td></tr>`).join("")}
-        <tr><td>Nilai Total</td><td class="num">${r.nilaiTotal.toFixed(2)}</td><td class="num hide-sm">${avg("nilaiTotal").toFixed(2)}</td><td class="num">${selisih(r.nilaiTotal, avg("nilaiTotal"))}</td></tr>
-        <tr><td>Konversi Bobot</td><td class="num">${r.konversiBobot.toFixed(2)}%</td><td class="num hide-sm">${avg("konversiBobot").toFixed(2)}%</td><td class="num">${selisih(r.konversiBobot, avg("konversiBobot"))}</td></tr>
-        <tr><td><b>Nilai Akhir</b></td><td class="num" style="font-weight:700; color:${ikpaColor(r.nilaiAkhir)}">${r.nilaiAkhir.toFixed(2)}</td><td class="num hide-sm">${avgAkhir.toFixed(2)}</td><td class="num">${selisih(r.nilaiAkhir, avgAkhir)}</td></tr>
+        <tr><td>Nilai Total</td><td class="num">${fmt2(r.nilaiTotal)}</td><td class="num hide-sm">${fmt2(avg("nilaiTotal"))}</td><td class="num">${selisih(r.nilaiTotal, avg("nilaiTotal"))}</td></tr>
+        <tr><td>Konversi Bobot</td><td class="num">${fmt2(r.konversiBobot)}%</td><td class="num hide-sm">${fmt2(avg("konversiBobot"))}%</td><td class="num">${selisih(r.konversiBobot, avg("konversiBobot"))}</td></tr>
+        <tr><td><b>Nilai Akhir</b></td><td class="num" style="font-weight:700; color:${ikpaColor(r.nilaiAkhir)}">${fmt2(r.nilaiAkhir)}</td><td class="num hide-sm">${fmt2(avgAkhir)}</td><td class="num">${selisih(r.nilaiAkhir, avgAkhir)}</td></tr>
       </tbody>
     </table>
     ${r.indikator ? ikpaIndikatorHtml(r) : ""}</div>`;
@@ -1701,12 +1797,12 @@ function ikpaIndikatorHtml(r, noTitle){
     html += `<tr>
       <td>${d.nama}<div class="rd-bar"><i style="width:${Math.max(0,Math.min(100,d.nilai))}%; background:${ikpaColor(d.nilai)}"></i></div></td>
       <td class="num">${d.bobot}</td>
-      <td class="num" style="font-weight:600; color:${ikpaColor(d.nilai)}">${d.nilai.toFixed(2)}</td>
-      <td class="num hide-sm">${avgNilai(i).toFixed(2)}</td></tr>`;
+      <td class="num" style="font-weight:600; color:${ikpaColor(d.nilai)}">${fmt2(d.nilai)}</td>
+      <td class="num hide-sm">${fmt2(avgNilai(i))}</td></tr>`;
   });
   if(r.dispensasi!=null){
     html += `<tr><td colspan="4" style="color:var(--gold); font-weight:600; font-size:11.5px; padding-top:10px;">Pengurangan</td></tr>
-      <tr><td>Dispensasi SPM (pengurangan nilai)</td><td class="num">–</td><td class="num" style="font-weight:600; color:${r.dispensasi>0?"var(--red)":"var(--teal)"}">${r.dispensasi.toFixed(2)}</td><td class="num hide-sm">–</td></tr>`;
+      <tr><td>Dispensasi SPM (pengurangan nilai)</td><td class="num">–</td><td class="num" style="font-weight:600; color:${r.dispensasi>0?"var(--red)":"var(--teal)"}">${fmt2(r.dispensasi)}</td><td class="num hide-sm">–</td></tr>`;
   }
   return html + `</tbody></table>`;
 }
@@ -1744,12 +1840,12 @@ function renderIkpaTable(){
     <tr class="row-click ${isMakassarName(r.uraian)?"row-hl ik":""} ${open?"row-open":""}" data-i="${i}" tabindex="0" aria-expanded="${open}">
       <td style="color:#8A968F">${r.no}</td>
       <td><span class="row-chev">›</span>${r.uraian}</td>
-      <td class="num">${r.perencanaan.toFixed(2)}</td>
-      <td class="num">${r.pelaksanaan.toFixed(2)}</td>
-      <td class="num">${r.hasil.toFixed(2)}</td>
-      <td class="num">${r.nilaiTotal.toFixed(2)}</td>
-      <td class="num">${r.konversiBobot.toFixed(2)}%</td>
-      <td class="num" style="font-weight:500; color:${ikpaColor(r.nilaiAkhir)}"><span style="display:inline-block; min-width:44px; text-align:right;">${r.nilaiAkhir.toFixed(2)}</span>${rankChangeBadgeHtml(r.uraian, rankByUraian[r.uraian], yesterdayRanks)}</td>
+      <td class="num">${fmt2(r.perencanaan)}</td>
+      <td class="num">${fmt2(r.pelaksanaan)}</td>
+      <td class="num">${fmt2(r.hasil)}</td>
+      <td class="num">${fmt2(r.nilaiTotal)}</td>
+      <td class="num">${fmt2(r.konversiBobot)}%</td>
+      <td class="num" style="font-weight:500; color:${ikpaColor(r.nilaiAkhir)}"><span style="display:inline-block; min-width:44px; text-align:right;">${fmt2(r.nilaiAkhir)}</span>${rankChangeBadgeHtml(r.uraian, rankByUraian[r.uraian], yesterdayRanks)}</td>
       <td>${ikpaCatPill(r.nilaiAkhir)}</td>
     </tr>${open ? `<tr class="row-detail"><td colspan="9">${ikpaDetailHtml(r, rankByUraian[r.uraian])}</td></tr>` : ""}`;
   }).join("");
@@ -1777,7 +1873,7 @@ function renderAkunView(){
     printedBadge.style.display = "none";
   }
   document.getElementById("akunNote").textContent =
-    `${akunData.rows.length} akun belanja terbaca — realisasi keseluruhan ${gt.pct.toFixed(2)}% dari total pagu.`;
+    `${akunData.rows.length} akun belanja terbaca — realisasi keseluruhan ${fmt2(gt.pct)}% dari total pagu.`;
 
   document.getElementById("akunMini").innerHTML = `
     <div class="mini"><div class="label">Total Pagu</div><div class="value serif" id="akPagu" style="color:${GOLD}">0</div></div>
@@ -1837,7 +1933,7 @@ function renderAkunChart(){
         tooltip:{ mode:"index", intersect:false, filter:(item)=>item.datasetIndex===1, callbacks:{ label:(item)=>{ const d=data[item.dataIndex]; return `Sisa: ${formatFull(d.Pagu-d.Realisasi)}`; } } }
       },
       scales:{
-        x:{ ticks:{ font:{size:11}, color:"#B7C1BB", callback:(v)=>formatCompact(v) }, grid:{ color:"#0D1210" }, border:{display:false} },
+        x:{ ticks:{ font:{size:11}, color:"#B7C1BB", callback:(v)=>formatCompactAxis(v) }, grid:{ color:"#0D1210" }, border:{display:false} },
         y:{ ticks:{ font:{size:11.5}, color:"#DCE3DE" }, grid:{ display:false }, border:{display:false} }
       }
     }
@@ -2028,7 +2124,7 @@ function renderAkunSubView(){
           <td class="num">${formatCompact(akun.pagu)}</td>
           <td class="num">${formatCompact(akun.realisasi)}</td>
           <td class="num sisa-cell">${formatCompact(akun.sisa)}</td>
-          <td class="num"${items.length===0?` style="color:${attnPctColor(akun.pct, akun.kode)}"`:""}>${akun.pct.toFixed(2)}%</td>
+          <td class="num"${items.length===0?` style="color:${attnPctColor(akun.pct, akun.kode)}"`:""}>${fmt2(akun.pct)}%</td>
         </tr>`);
       groupExportRows.push({ kind:"akun", text:`${akun.kode} - ${akun.uraian}`, pagu:akun.pagu, real:akun.realisasi, sisa:akun.sisa, pct:akun.pct, flag:akunLvl>0 });
 
@@ -2040,7 +2136,7 @@ function renderAkunSubView(){
             <td class="num">${formatCompact(it.pagu)}</td>
             <td class="num">${formatCompact(it.realisasi)}</td>
             <td class="num sisa-cell">${formatCompact(it.sisa)}</td>
-            <td class="num" style="color:${attnPctColor(it.pct, it.akunKode)}">${it.pct.toFixed(2)}%</td>
+            <td class="num" style="color:${attnPctColor(it.pct, it.akunKode)}">${fmt2(it.pct)}%</td>
           </tr>`);
         groupExportRows.push({ kind:"item", text:`${it.itemKode}. ${it.uraian}`, pagu:it.pagu, real:it.realisasi, sisa:it.sisa, pct:it.pct, flag:itLvl>0 });
       });
@@ -2055,7 +2151,7 @@ function renderAkunSubView(){
           <div class="subk-group-title">${groupLabel}</div>
           <div class="subk-group-meta">
             ${(akunAttnOnly || akunSaldoOnly || q) ? "" : (gKritis ? `<span class="attn-pill k">${gKritis} di bawah target</span>` : `<span class="attn-pill ok">Sesuai target</span>`)}
-            <span class="attn-pill m">${formatCompact(gReal)} / ${formatCompact(gPagu)} · ${gPct.toFixed(2)}%</span>
+            <span class="attn-pill m">${formatCompact(gReal)} / ${formatCompact(gPagu)} · ${fmt2(gPct)}%</span>
           </div>
         </div>
         <div class="table-scroll">
@@ -2121,7 +2217,7 @@ function rowDetailHtml(table, r){
         <td class="num hide-sm">${formatCompact(g.pagu)}</td>
         <td class="num hide-sm">${formatCompact(g.real)}</td>
         <td class="num rd-sisa${g.sisa<0?" neg":""}">${formatCompact(g.sisa)}</td>
-        <td class="num" style="color:${pctColor(g.pct)}">${g.pct.toFixed(2)}%</td></tr>`).join("")}</tbody>
+        <td class="num" style="color:${pctColor(g.pct)}">${fmt2(g.pct)}%</td></tr>`).join("")}</tbody>
     </table></div>`;
 }
 function renderTable(table, group){
@@ -2146,7 +2242,7 @@ function renderTable(table, group){
       <td class="num">${formatCompact(r.m.pagu)}</td>
       <td class="num">${formatCompact(r.m.real)}</td>
       <td class="num">${formatCompact(r.m.sisa)}</td>
-      <td class="num" style="font-weight:500; color:${pctColor(r.m.pct)}"><span style="display:inline-block; min-width:50px; text-align:right;">${r.m.pct.toFixed(2)}%</span>${r.rankBadge}</td>
+      <td class="num" style="font-weight:500; color:${pctColor(r.m.pct)}"><span style="display:inline-block; min-width:50px; text-align:right;">${fmt2(r.m.pct)}%</span>${r.rankBadge}</td>
     </tr>${open ? `<tr class="row-detail"><td colspan="6">${rowDetailHtml(table, r)}</td></tr>` : ""}`;
   }).join("");
 
