@@ -1819,11 +1819,11 @@ function renderKinerjaView(){
   document.getElementById("kjSatkerName").textContent = kinerjaData.satkerNama || kinerjaData.satkerKode || "Satker";
   const badge=document.getElementById("kjDateBadge");
   const stamp = kinerjaData.tanggal ? idDateLabel(kinerjaData.tanggal) : "";
-  badge.textContent = stamp ? `Laporan Kinerja per ${stamp}` : "Laporan Kinerja";
+  badge.textContent = kinerjaData.periode ? `Laporan Kinerja per ${kinerjaData.periode}` : (stamp ? `Laporan Kinerja per ${stamp}` : "Laporan Kinerja");
   badge.style.display="inline-block";
   const nOk=rows.filter(r=>r.st==="ok").length, nUp=rows.filter(r=>r.st==="up").length, nBad=rows.filter(r=>r.st==="bad").length;
   document.getElementById("kjNote").textContent =
-    `${rows.length} sub komponen (RO)${kinerjaData.periode?` · periode ${kinerjaData.periode}`:""} — ${nOk+nUp} dari ${rows.length} RO mencapai target output.`;
+    `${rows.length} sub komponen (RO)${kinerjaData.tanggal?` · dicetak ${stamp}`:""} — ${nOk+nUp} dari ${rows.length} RO mencapai target output.`;
 
   const n=rows.length||1;
   document.getElementById("kjTiles").innerHTML = `
