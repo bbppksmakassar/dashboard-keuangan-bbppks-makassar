@@ -776,9 +776,8 @@
               </div>
             </div>
             <p class="note" id="kjNote"></p>
-            <div class="hl-body">
-              <div class="hl-left"><div class="mini-grid" id="kjMini"></div></div>
-              <div class="hl-right">
+            <div class="hl-body" style="grid-template-columns:1fr;">
+              <div class="hl-right" style="border-left:none; padding-left:0;">
                 <div id="kjTiles"></div>
                 <div id="kjScatterWrap">
                   <div class="chart-card-head"><span style="font-size:12px; font-weight:500; color:var(--sub);">Serapan anggaran vs capaian output per sub komponen</span></div>
@@ -1826,20 +1825,6 @@ function renderKinerjaView(){
   document.getElementById("kjNote").textContent =
     `${rows.length} sub komponen (RO)${kinerjaData.periode?` · periode ${kinerjaData.periode}`:""} — ${nOk+nUp} dari ${rows.length} RO mencapai target output.`;
 
-  document.getElementById("kjMini").innerHTML = `
-    <div class="mini"><div class="label">Total Pagu</div><div class="value serif" id="kjPagu" style="color:${KJ_BLUE}">0</div></div>
-    <div class="mini"><div class="label">Total Realisasi</div><div class="value serif" id="kjReal" style="color:${KJ_BLUE}">0</div></div>
-    <div class="mini"><div class="label">Sisa Anggaran</div><div class="value serif" id="kjSisa" style="color:${KJ_BLUE}">0</div></div>
-    <div class="mini mini-with-ring">
-      ${ringSVG("kjRing", 0, pctColor(T.pct))}
-      <div><div class="label">Serapan Anggaran</div></div>
-    </div>`;
-  const rp = (v)=> "Rp " + formatCompact(v);
-  animateNumberText(document.getElementById("kjPagu"), T.pagu, {format:rp});
-  animateNumberText(document.getElementById("kjReal"), T.real, {format:rp});
-  animateNumberText(document.getElementById("kjSisa"), T.pagu-T.real, {format:rp});
-  animateRing("kjRing", T.pct, pctColor(T.pct));
-
   const n=rows.length||1;
   document.getElementById("kjTiles").innerHTML = `
     <div class="kj-tiles-head"><span>Capaian output (RO)</span><span>${nOk+nUp} dari ${rows.length} RO mencapai target</span></div>
@@ -2450,23 +2435,16 @@ function renderAkunView(){
     printedBadge.style.display = "none";
   }
   document.getElementById("akunNote").textContent =
-    `${akunData.rows.length} akun belanja terbaca — realisasi keseluruhan ${fmt2(gt.pct)}% dari total pagu.`;
+    `${akunData.rows.length} akun belanja terbaca.`;
 
   document.getElementById("akunMini").innerHTML = `
     <div class="mini"><div class="label">Total Pagu</div><div class="value serif" id="akPagu" style="color:${GOLD}">0</div></div>
     <div class="mini"><div class="label">Total Realisasi</div><div class="value serif" id="akReal" style="color:${GOLD}">0</div></div>
-    <div class="mini"><div class="label">Sisa Anggaran</div><div class="value serif" id="akSisa" style="color:${GOLD}">0</div></div>
-    <div class="mini mini-with-ring">
-      ${ringSVG("akRing", 0, pctColor(gt.pct))}
-      <div>
-        <div class="label">% Realisasi</div>
-      </div>
-    </div>`;
+    <div class="mini"><div class="label">Sisa Anggaran</div><div class="value serif" id="akSisa" style="color:${GOLD}">0</div></div>`;
   const rupiahFmt = (v)=> "Rp " + formatCompact(v);
   animateNumberText(document.getElementById("akPagu"), gt.pagu, {format:rupiahFmt});
   animateNumberText(document.getElementById("akReal"), gt.realisasi, {format:rupiahFmt});
   animateNumberText(document.getElementById("akSisa"), gt.sisa, {format:rupiahFmt});
-  animateRing("akRing", gt.pct, pctColor(gt.pct));
   renderAkunChart();
   renderAkunAttnPanel();
 }
