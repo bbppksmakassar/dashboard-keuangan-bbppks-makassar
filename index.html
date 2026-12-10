@@ -506,6 +506,60 @@
   .trend-down{ background:rgba(226,104,90,.18); color:var(--red); }
   .trend-flat{ background:var(--chip); color:var(--faint); }
 
+  /* ---- sub menu Kinerja ---- */
+  .sidebar-item[data-view="kinerja"].active{ border-bottom-color:#7FA6E0; }
+  .kj-tiles-head{ display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; font-size:11px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--faint); margin-bottom:10px; }
+  .kj-tiles-head span:last-child{ text-transform:none; letter-spacing:0; font-weight:400; }
+  .kj-tiles{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  .kj-tile{ border:1px solid var(--line); border-radius:10px; padding:11px 13px; background:rgba(255,255,255,.02); }
+  .kj-tile .t{ font-size:12px; color:var(--sub); }
+  .kj-tile .v{ font-size:28px; font-weight:700; line-height:1.15; margin-top:2px; }
+  .kj-tile .v small{ font-size:12px; font-weight:500; color:var(--faint); margin-left:5px; }
+  .kj-tile.ok{ border-color:rgba(79,176,138,.4); background:rgba(79,176,138,.07); } .kj-tile.ok .v{ color:var(--teal); }
+  .kj-tile.up{ border-color:rgba(127,166,224,.4); background:rgba(127,166,224,.07); } .kj-tile.up .v{ color:#7FA6E0; }
+  .kj-tile.bad{ border-color:rgba(226,104,90,.4); background:rgba(226,104,90,.07); } .kj-tile.bad .v{ color:var(--red); }
+  .kj-seg{ display:flex; height:8px; border-radius:99px; overflow:hidden; background:var(--chip); margin:12px 0 22px; }
+  .kj-seg i{ display:block; height:100%; }
+  #kjScatterWrap{ min-width:0; }
+  #kjScatter{ display:block; width:100%; }
+  .kj-ax{ font-size:10.5px; fill:#8A968F; } .kj-axt{ font-size:11px; fill:#B7C1BB; } .kj-lb{ font-size:11px; fill:#E9EEEA; paint-order:stroke; stroke:#161C19; stroke-width:3px; }
+  .kj-attn-grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:12px; }
+  .kj-attn-item{ border:1px solid var(--line); border-radius:10px; padding:11px 13px; font-size:12.5px; color:var(--sub); }
+  .kj-attn-item h4{ margin:0 0 5px; font-size:13px; color:var(--ink); font-weight:600; }
+  .kj-attn-item p{ margin:0; line-height:1.5; } .kj-attn-item b{ color:var(--ink); font-weight:600; }
+  .kj-attn-item.bad{ border-color:rgba(226,104,90,.45); background:rgba(226,104,90,.07); }
+  .kj-attn-item.warn{ border-color:rgba(224,181,99,.45); background:rgba(224,181,99,.07); }
+  .kj-attn-item.up{ border-color:rgba(127,166,224,.45); background:rgba(127,166,224,.07); }
+  #kjAttnCard, #kinerjaView .card{ margin-top:20px; }
+  .kj-grp{ margin-top:16px; }
+  .kj-grp-head{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; padding:10px 14px; background:var(--chip); border-radius:10px; margin-bottom:10px; }
+  .kj-grp-head .t{ font-weight:600; font-size:13.5px; color:var(--gold); } .kj-grp-head .t small{ color:var(--faint); font-weight:400; margin-right:8px; }
+  .kj-grp-head .m{ font-size:12px; color:var(--sub); }
+  .kj-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .kj-ro{ display:grid; grid-template-columns:150px minmax(0,1fr); gap:12px 40px; padding:16px 18px; border:1px solid var(--line); border-radius:12px; background:rgba(255,255,255,.02); align-items:center; }
+  .kj-ro:hover{ background:rgba(255,255,255,.04); }
+  .kj-nm{ grid-column:1 / -1; min-height:84px; font-size:13.5px; font-weight:500; }
+  .kj-nm small{ display:block; font-weight:400; font-size:11.5px; color:var(--faint); margin-top:3px; }
+  .kj-kc{ font-size:10.5px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--faint); margin-bottom:4px; }
+  .kj-st{ display:inline-block; font-size:11px; font-weight:600; padding:2px 9px; border-radius:99px; margin:0 6px 0 0; }
+  .kj-st.ok{ color:var(--teal); background:rgba(79,176,138,.16); } .kj-st.up{ color:#7FA6E0; background:rgba(127,166,224,.16); } .kj-st.bad{ color:var(--red); background:rgba(226,104,90,.16); }
+  .kj-vc{ display:flex; gap:14px; align-items:flex-end; height:136px; position:relative; }
+  .kj-col{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; min-width:0; }
+  .kj-val{ font-size:13px; font-weight:700; height:22px; line-height:18px; white-space:nowrap; flex:none; }
+  .kj-plot{ position:relative; width:100%; height:92px; flex:none; border-radius:8px; background:rgba(255,255,255,.05); overflow:hidden; display:flex; align-items:flex-end; }
+  .kj-plot i{ display:block; width:100%; border-radius:8px 8px 0 0; background-image:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 55%); }
+  .kj-cap{ font-size:11px; color:var(--faint); height:22px; line-height:22px; flex:none; }
+  .kj-goal{ position:absolute; left:0; right:0; bottom:calc(22px + 92px * 100 / 120); border-top:1px dashed rgba(255,255,255,.35); pointer-events:none; }
+  .kj-goal span{ position:absolute; right:-32px; top:-7px; font-size:9.5px; color:var(--faint); }
+  .kj-det{ font-size:12px; color:var(--sub); line-height:1.55; } .kj-det b{ color:var(--ink); font-weight:600; } .kj-det div + div{ margin-top:8px; }
+  .kj-empty{ padding:26px; text-align:center; color:var(--faint); font-size:13px; }
+  @media(max-width:899px){
+    .kj-attn-grid{ grid-template-columns:1fr; }
+    .kj-grid{ grid-template-columns:1fr; }
+  }
+  @media(max-width:480px){ .kj-tiles{ grid-template-columns:1fr; } }
+  #kjChips .attn-chip.active{ background:var(--chip); border-color:rgba(127,166,224,.55); color:var(--ink); }
+
 </style>
 </head>
 <body>
@@ -525,6 +579,10 @@
         <div class="sidebar-item" data-view="akun" id="navAkun">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E0B563" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"></path></svg>
           FA Detail
+        </div>
+        <div class="sidebar-item" data-view="kinerja" id="navKinerja">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7FA6E0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+          Kinerja
         </div>
       </nav>
     <div class="brand-badge">
@@ -546,6 +604,7 @@
           <li data-step="realisasi.pdf"><span class="ld-ico wait"></span><span class="ld-name">Realisasi Anggaran<small>realisasi.pdf</small></span><span class="ld-state">Menunggu</span></li>
           <li data-step="ikpa.pdf"><span class="ld-ico wait"></span><span class="ld-name">IKPA<small>ikpa.pdf</small></span><span class="ld-state">Menunggu</span></li>
           <li data-step="detail.pdf"><span class="ld-ico wait"></span><span class="ld-name">FA Detail<small>detail.pdf</small></span><span class="ld-state">Menunggu</span></li>
+          <li data-step="kinerja.pdf"><span class="ld-ico wait"></span><span class="ld-name">Kinerja<small>kinerja.pdf</small></span><span class="ld-state">Menunggu</span></li>
         </ul>
         <button type="button" class="ld-retry" id="ldRetry" hidden onclick="location.reload()">Muat ulang</button>
       </div>
@@ -701,6 +760,54 @@
             </div>
             <div id="akunAttnSummary" class="attn-summary"></div>
             <div id="akunSubGroups" class="subk-groups"></div>
+          </div>
+        </div>
+
+        <div id="kinerjaView" style="display:none;">
+          <div class="highlight" id="kinerjaCard" style="display:none; --hl:#7FA6E0; --hl-rgb:127,166,224;">
+            <div class="card-head">
+              <div class="hl-title">
+                <div class="hl-eyebrow"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>Sorotan · Laporan Kinerja</div>
+                <div class="hl-name"><span id="kjSatkerName"></span></div>
+              </div>
+              <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+                <div class="badge" id="kjDateBadge" style="background:var(--chip); color:var(--sub); display:none;"></div>
+                <a class="dl-btn" href="kinerja.pdf" download="kinerja.pdf" style="color:#7FA6E0; border-color:#7FA6E055;" title="Unduh kinerja.pdf"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>Unduh PDF</a>
+              </div>
+            </div>
+            <p class="note" id="kjNote"></p>
+            <div class="hl-body">
+              <div class="hl-left"><div class="mini-grid" id="kjMini"></div></div>
+              <div class="hl-right">
+                <div id="kjTiles"></div>
+                <div id="kjScatterWrap">
+                  <div class="chart-card-head"><span style="font-size:12px; font-weight:500; color:var(--sub);">Serapan anggaran vs capaian output per sub komponen</span></div>
+                  <svg id="kjScatter" role="img" aria-label="Diagram sebar serapan anggaran dan capaian output"></svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" id="kjAttnCard" style="display:none;">
+            <div class="card-head"><div class="card-title">Perlu perhatian</div></div>
+            <div class="kj-attn-grid" id="kjAttnGrid"></div>
+          </div>
+
+          <div class="card" id="kjListCard" style="display:none;">
+            <div class="card-head">
+              <div class="card-title">Kinerja per Sub Komponen (RO)</div>
+              <div class="attn-bar" id="kjChips">
+                <button type="button" class="attn-chip all active" data-f="all">Semua</button>
+                <button type="button" class="attn-chip" data-f="bad">Output belum tercapai</button>
+                <button type="button" class="attn-chip" data-f="up">Melampaui target</button>
+                <button type="button" class="attn-chip" data-f="low">Serapan &lt; 80%</button>
+                <div class="search-box">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#8A968F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                  <input type="text" id="kjSearchInput" placeholder="Cari sub komponen…" />
+                </div>
+              </div>
+            </div>
+            <div id="kjList"></div>
           </div>
         </div>
       </div>
@@ -1433,6 +1540,78 @@ async function parseAkunDetailPdf(file){
   return { satkerKode, satkerNama, periode, rows, subRows, grandTotal, printedDate };
 }
 
+/* ---------- parser Laporan Kinerja (pelaporan output anggaran) ---------- */
+// Tata letak PDF diputar 90°: sumbu baris = x, sumbu kolom = y (sama seperti FA Detail).
+// Hierarki: Program (2 huruf) → Kegiatan (4 angka) → KRO (3 huruf) → RO / sub komponen (3 karakter, memuat angka).
+function kjTitleCase(s){
+  const small = new Set(["yang","dan","di","ke","dari","untuk","pada","dengan","atau","kepada","dalam","serta"]);
+  return String(s||"").replace(/\s+/g," ").trim().split(" ").map((w,i)=>{
+    if(!w) return w;
+    if(/^[A-Z0-9().,\-\/]+$/.test(w) && w.length>1) return w;       // singkatan (SDM, ASN, BMN, NON)
+    const lw = w.toLowerCase();
+    if(i>0 && small.has(lw)) return lw;
+    return lw.charAt(0).toUpperCase()+lw.slice(1);
+  }).join(" ");
+}
+function kinerjaFromPages(pages){
+  if(!pages.length || !pages[0].some(it=>/LAPORAN\s+KINERJA/i.test(it.text))) throw new Error("Bukan Laporan Kinerja");
+  const first = pages[0];
+  const periodeIt = first.find(it=>/^periode\s/i.test(it.text.trim()));
+  const periode = periodeIt ? periodeIt.text.replace(/^periode\s*/i,"").trim() : "";
+  const tglIt = first.find(it=>/^tanggal\s+\d{2}-\d{2}-\d{4}/i.test(it.text.trim()));
+  const tanggal = tglIt ? (/(\d{2}-\d{2}-\d{4})/.exec(tglIt.text)||[])[1] : "";
+  const skIt = first.find(it=>/^satuan kerja/i.test(it.text.trim()));
+  let satkerKode="", satkerNama="";
+  if(skIt){
+    const same = first.filter(it=>Math.abs(it.x-skIt.x)<=2.5 && it!==skIt);
+    satkerKode = (same.find(it=>/^\d{6}$/.test(it.text.trim()))||{}).text || "";
+    satkerNama = same.filter(it=>!/^\d{6}$/.test(it.text.trim()) && it.text.trim()!==":").sort((a,b)=>b.text.length-a.text.length).map(it=>it.text.trim())[0] || "";
+  }
+  const reProg=/^[A-Z]{2}$/, reKeg=/^\d{4}$/, reKro=/^[A-Z]{3}$/, reRo=/^(?=[A-Z0-9]*\d)[A-Z0-9]{3}$/;
+  const levelOf=(c)=> reProg.test(c)?"prog" : reKeg.test(c)?"keg" : reKro.test(c)?"kro" : reRo.test(c)?"ro" : null;
+  const num=(t)=>{ const s=String(t||"").trim(); if(!s||s==="_") return null; const v=parseFloat(s.replace(/,/g,"")); return isFinite(v)?v:null; };
+  const programs=[], kegiatan=[], ro=[];
+  let cp=null, ck=null, cr=null;
+  pages.forEach(items=>{
+    const anchors = items.filter(it=>it.x>=140 && it.y>=15 && it.y<=48 && levelOf(it.text.trim()))
+      .map(it=>({x:it.x, code:it.text.trim(), lv:levelOf(it.text.trim()), items:[]}))
+      .sort((a,b)=>a.x-b.x);
+    if(!anchors.length) return;
+    items.forEach(it=>{
+      if(it.x<140 || (it.y>=15 && it.y<=48 && levelOf(it.text.trim()))) return;
+      let best=null, bd=1e9;
+      anchors.forEach(a=>{ const d=Math.abs(a.x-it.x); if(d<bd){bd=d;best=a;} });
+      if(best && bd<=9) best.items.push(it);
+    });
+    anchors.forEach(a=>{
+      const name = kjTitleCase(a.items.filter(it=>it.y>=52 && it.y<345 && it.text.trim()!=="_")
+        .sort((p,q)=>p.x-q.x || p.y-q.y).map(it=>it.text.trim()).join(" "));
+      const cell={};
+      a.items.filter(it=>it.y>=345).forEach(it=>{
+        const c = it.y + it.width/2;
+        const k = c<430?"pagu" : c<495?"real" : c<540?"pct" : c<615?"target" : c<700?"realRO" : c<760?"pctRO" : "satuan";
+        cell[k] = (cell[k]?cell[k]+" ":"") + it.text.trim();
+      });
+      const pagu=num(cell.pagu)||0, real=num(cell.real)||0;
+      if(a.lv==="prog"){ cp={kode:a.code, nama:name, pagu, real}; programs.push(cp); ck=null; cr=null; }
+      else if(a.lv==="keg"){ ck={kode:a.code, nama:name, pagu, real, program:cp?cp.kode:""}; kegiatan.push(ck); cr=null; }
+      else if(a.lv==="kro"){ cr={kode:a.code, nama:name}; }
+      else {
+        ro.push({ program: cp?cp.kode+" "+cp.nama:"", kegiatan: ck?ck.kode+" "+ck.nama:"", kro: cr?cr.kode+" "+cr.nama:"",
+          kode:a.code, uraian:name, pagu, real, target:num(cell.target)||0, realRO:num(cell.realRO)||0, satuan:(cell.satuan||"").trim() });
+      }
+    });
+  });
+  if(!ro.length) throw new Error("Tidak ada baris RO yang terbaca");
+  const pagu = programs.length ? programs.reduce((s,p)=>s+p.pagu,0) : ro.reduce((s,r)=>s+r.pagu,0);
+  const real = programs.length ? programs.reduce((s,p)=>s+p.real,0) : ro.reduce((s,r)=>s+r.real,0);
+  return { satkerKode, satkerNama: kjTitleCase(satkerNama.toLowerCase()).replace(/\bBbppks\b/i,"BBPPKS"), periode, tanggal, programs, kegiatan, ro, total:{pagu, real, pct: pagu>0?real/pagu*100:0} };
+}
+async function parseKinerjaPdf(file){
+  const pages = await extractPdfPages(file);
+  return kinerjaFromPages(pages);
+}
+
 /* ---------- state ---------- */
 let table=null, fileName="";
 let search="", sortDir="desc", selectedGroup=null;
@@ -1448,6 +1627,7 @@ const uploadGrid=document.getElementById("uploadGrid");
 const navRealisasi = document.getElementById("navRealisasi");
 const navIkpa = document.getElementById("navIkpa");
 const navAkun = document.getElementById("navAkun");
+const navKinerja = document.getElementById("navKinerja");
 const sidebarEl = document.getElementById("sidebar");
 function switchView(view){
   // pindah sub menu: tutup semua rincian satker yang sedang terbuka
@@ -1457,7 +1637,7 @@ function switchView(view){
     if(typeof table!=="undefined" && table) renderTable(table, selectedGroup||table.totalName);
   }
   activeView = view;
-  const els = { realisasi: document.getElementById("realisasiView"), ikpa: document.getElementById("ikpaView"), akun: document.getElementById("akunView") };
+  const els = { realisasi: document.getElementById("realisasiView"), ikpa: document.getElementById("ikpaView"), akun: document.getElementById("akunView"), kinerja: document.getElementById("kinerjaView") };
   Object.values(els).forEach(el=> el.classList.add("view-fade"));
   Object.entries(els).forEach(([key,el])=>{
     if(key===view){
@@ -1471,6 +1651,8 @@ function switchView(view){
   navRealisasi.classList.toggle("active", view==="realisasi");
   navIkpa.classList.toggle("active", view==="ikpa");
   navAkun.classList.toggle("active", view==="akun");
+  navKinerja.classList.toggle("active", view==="kinerja");
+  if(view==="kinerja" && typeof renderKjScatter==="function") requestAnimationFrame(()=>renderKjScatter());
 }
 // Klik menu: pindah sub menu lalu kembali ke bagian paling atas halaman. (Pemuatan ulang data
 // otomatis memanggil switchView() langsung, jadi tidak ikut menggulir.)
@@ -1481,11 +1663,18 @@ function goToView(view){
 navRealisasi.addEventListener("click", ()=> goToView("realisasi"));
 navIkpa.addEventListener("click", ()=> goToView("ikpa"));
 navAkun.addEventListener("click", ()=> goToView("akun"));
+navKinerja.addEventListener("click", ()=> goToView("kinerja"));
 
 
 async function processFiles(files, onFile){
-  let gotRealisasi=false, gotIkpa=false, gotAkun=false;
+  let gotRealisasi=false, gotIkpa=false, gotAkun=false, gotKinerja=false;
   for(const file of files){
+    // Laporan Kinerja dikenali dari judulnya; dicek lebih dulu agar tidak salah dibaca sebagai format lain.
+    try{
+      kinerjaData = await parseKinerjaPdf(file);
+      gotKinerja=true; if(onFile) onFile(file.name, "kinerja");
+      continue;
+    }catch(errKinerja){ /* bukan Laporan Kinerja */ }
     try{
       const parsed = await parseRealisasiPdf(file);
       table = parsed; selectedGroup = parsed.totalName; fileName = file.name;
@@ -1505,11 +1694,11 @@ async function processFiles(files, onFile){
       }
     }
   }
-  return {gotRealisasi, gotIkpa, gotAkun};
+  return {gotRealisasi, gotIkpa, gotAkun, gotKinerja};
 }
 
 /* ---------- auto-load: fetches realisasi.pdf, ikpa.pdf and detail.pdf from this same folder ---------- */
-const AUTO_LOAD_NAMES = ["realisasi.pdf", "ikpa.pdf", "detail.pdf"];
+const AUTO_LOAD_NAMES = ["realisasi.pdf", "ikpa.pdf", "detail.pdf", "kinerja.pdf"];
 // Status tiap langkah di layar loading (hanya terlihat saat pemuatan pertama).
 const LD_STATES = {
   wait:  { ico:"wait", text:"Menunggu",         weight:0 },
@@ -1579,11 +1768,11 @@ async function tryAutoLoad(isRefresh=false){
     }
     if(!isRefresh) autoSub.textContent = "Membaca dan menyusun data…";
     const done = new Set();
-    const {gotRealisasi, gotIkpa, gotAkun} = await processFiles(fetched, isRefresh ? null : (name, kind)=>{
+    const {gotRealisasi, gotIkpa, gotAkun, gotKinerja} = await processFiles(fetched, isRefresh ? null : (name, kind)=>{
       done.add(name); setStep(name, kind ? "ok" : "fail");
     });
     if(!isRefresh) fetched.forEach(f=>{ if(!done.has(f.name)) setStep(f.name, "fail"); });
-    if(gotRealisasi || gotIkpa || gotAkun){
+    if(gotRealisasi || gotIkpa || gotAkun || gotKinerja){
       if(isRefresh) autoEl.style.display="none"; else { render(); await hideLoader(); }
       if(isRefresh) render();
       showToast(isRefresh ? "Data terbaru berhasil dimuat" : "Dashboard siap — data berhasil dimuat");
@@ -1599,6 +1788,181 @@ async function tryAutoLoad(isRefresh=false){
 tryAutoLoad();
 // Auto-refresh: re-check for newer realisasi.pdf/ikpa.pdf every 30 minutes without a full page reload.
 setInterval(()=> tryAutoLoad(true), 30*60*1000);
+
+
+/* ---------- tampilan sub menu Kinerja ---------- */
+let kinerjaData=null, kjFilter="all", kjSearch="";
+const KJ_BLUE="#7FA6E0";
+const kjEsc = (s)=> String(s==null?"":s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const kjInt = (n)=> Number(n).toLocaleString("id-ID",{maximumFractionDigits:0});
+const kjRp = (n)=> (n<0?"-":"") + "Rp " + formatCompact(Math.abs(n));
+const kjStatusLabel = { ok:"Output tercapai", up:"Melampaui target", bad:"Output belum tercapai" };
+const kjStatusColor = ()=> ({ ok:TEAL, up:KJ_BLUE, bad:RED });
+function kjComputeRows(){
+  return kinerjaData.ro.map(r=>{
+    const pa = r.pagu>0 ? r.real/r.pagu*100 : 0;
+    const po = r.target>0 ? r.realRO/r.target*100 : 100;
+    const st = po>100.0001 ? "up" : po>=99.9999 ? "ok" : "bad";
+    return {...r, pa, po, st};
+  });
+}
+function kjShort(s, n){ s=String(s||""); n=n||24; return s.length>n ? s.slice(0,n-1)+"…" : s; }
+const kjNoCode = (s)=> String(s||"").replace(/^\S+\s+/,"");
+
+function renderKinerjaView(){
+  const card=document.getElementById("kinerjaCard");
+  const attnCard=document.getElementById("kjAttnCard");
+  const listCard=document.getElementById("kjListCard");
+  if(!kinerjaData){ card.style.display="none"; attnCard.style.display="none"; listCard.style.display="none"; return; }
+  card.style.display="block"; listCard.style.display="block";
+  const rows = kjComputeRows();
+  const T = kinerjaData.total, sc = kjStatusColor();
+  document.getElementById("kjSatkerName").textContent = kinerjaData.satkerNama || kinerjaData.satkerKode || "Satker";
+  const badge=document.getElementById("kjDateBadge");
+  const stamp = kinerjaData.tanggal ? idDateLabel(kinerjaData.tanggal) : "";
+  badge.textContent = stamp ? `Laporan Kinerja per ${stamp}` : "Laporan Kinerja";
+  badge.style.display="inline-block";
+  const nOk=rows.filter(r=>r.st==="ok").length, nUp=rows.filter(r=>r.st==="up").length, nBad=rows.filter(r=>r.st==="bad").length;
+  document.getElementById("kjNote").textContent =
+    `${rows.length} sub komponen (RO)${kinerjaData.periode?` · periode ${kinerjaData.periode}`:""} — ${nOk+nUp} dari ${rows.length} RO mencapai target output.`;
+
+  document.getElementById("kjMini").innerHTML = `
+    <div class="mini"><div class="label">Total Pagu</div><div class="value serif" id="kjPagu" style="color:${KJ_BLUE}">0</div></div>
+    <div class="mini"><div class="label">Total Realisasi</div><div class="value serif" id="kjReal" style="color:${KJ_BLUE}">0</div></div>
+    <div class="mini"><div class="label">Sisa Anggaran</div><div class="value serif" id="kjSisa" style="color:${KJ_BLUE}">0</div></div>
+    <div class="mini mini-with-ring">
+      ${ringSVG("kjRing", 0, pctColor(T.pct))}
+      <div><div class="label">Serapan Anggaran</div></div>
+    </div>`;
+  const rp = (v)=> "Rp " + formatCompact(v);
+  animateNumberText(document.getElementById("kjPagu"), T.pagu, {format:rp});
+  animateNumberText(document.getElementById("kjReal"), T.real, {format:rp});
+  animateNumberText(document.getElementById("kjSisa"), T.pagu-T.real, {format:rp});
+  animateRing("kjRing", T.pct, pctColor(T.pct));
+
+  const n=rows.length||1;
+  document.getElementById("kjTiles").innerHTML = `
+    <div class="kj-tiles-head"><span>Capaian output (RO)</span><span>${nOk+nUp} dari ${rows.length} RO mencapai target</span></div>
+    <div class="kj-tiles">
+      <div class="kj-tile ok"><div class="t">Tercapai</div><div class="v">${nOk}<small>RO</small></div></div>
+      <div class="kj-tile up"><div class="t">Melampaui target</div><div class="v">${nUp}<small>RO</small></div></div>
+      <div class="kj-tile bad"><div class="t">Belum tercapai</div><div class="v">${nBad}<small>RO</small></div></div>
+    </div>
+    <div class="kj-seg"><i style="width:${nOk/n*100}%;background:${TEAL}"></i><i style="width:${nUp/n*100}%;background:${KJ_BLUE}"></i><i style="width:${nBad/n*100}%;background:${RED}"></i></div>`;
+
+  // perlu perhatian
+  const items=[];
+  rows.filter(r=>r.st==="bad").sort((a,b)=>a.po-b.po).forEach(r=>{
+    items.push(`<div class="kj-attn-item bad"><h4>${kjEsc(r.uraian)}</h4><p>Output <b>${kjInt(r.realRO)} dari ${kjInt(r.target)} ${kjEsc(r.satuan)}</b> (${fmt2(r.po)}%) dengan serapan <b>${fmt2(r.pa)}%</b>. Sisa anggaran ${kjRp(r.pagu-r.real)}.</p></div>`);
+  });
+  rows.filter(r=>r.st!=="bad" && r.pa<80).forEach(r=>{
+    items.push(`<div class="kj-attn-item warn"><h4>${kjEsc(r.uraian)}</h4><p>Output sudah <b>${fmt2(r.po)}%</b> tetapi serapan baru <b>${fmt2(r.pa)}%</b>. Periksa apakah pagu berlebih atau ada tagihan yang belum dicatat.</p></div>`);
+  });
+  rows.filter(r=>r.st==="up").forEach(r=>{
+    const over = r.pa>100;
+    items.push(`<div class="kj-attn-item up"><h4>${kjEsc(r.uraian)}</h4><p>Melampaui target: <b>${kjInt(r.realRO)} dari ${kjInt(r.target)} ${kjEsc(r.satuan)}</b> (${fmt2(r.po)}%).${over?` Realisasi anggaran melebihi pagu <b>${fmt2(r.pa)}%</b>.`:""}</p></div>`);
+  });
+  attnCard.style.display = items.length ? "block" : "none";
+  document.getElementById("kjAttnGrid").innerHTML = items.join("");
+
+  renderKjScatter();
+  renderKjList();
+}
+function idDateLabel(dmy){
+  const m=/^(\d{2})-(\d{2})-(\d{4})$/.exec(dmy||""); if(!m) return dmy||"";
+  const bln=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+  return `${parseInt(m[1],10)} ${bln[parseInt(m[2],10)-1]||m[2]} ${m[3]}`;
+}
+function renderKjScatter(){
+  const svg=document.getElementById("kjScatter"); if(!svg || !kinerjaData) return;
+  const wrap=svg.parentElement; const W=Math.max(300, Math.round(wrap.clientWidth||600)), H=W<480?300:330;
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`); svg.setAttribute("height",H);
+  const rows=kjComputeRows(), sc=kjStatusColor();
+  const m={l:60,r:16,t:16,b:44}, pw=W-m.l-m.r, ph=H-m.t-m.b;
+  const XMAX=Math.max(110, Math.ceil(Math.max(...rows.map(r=>r.pa))/10)*10+5), YMAX=Math.max(110, Math.ceil(Math.max(...rows.map(r=>r.po))/10)*10+5);
+  const x=v=>m.l+Math.min(v,XMAX)/XMAX*pw, y=v=>m.t+ph-Math.min(v,YMAX)/YMAX*ph;
+  let s="";
+  for(let v=0; v<=Math.max(XMAX,YMAX); v+=20){
+    if(v<=YMAX) s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="#2A322D" stroke-width="1"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end" class="kj-ax">${v}%</text>`;
+    if(v<=XMAX) s+=`<line y1="${m.t}" y2="${m.t+ph}" x1="${x(v)}" x2="${x(v)}" stroke="#2A322D" stroke-width="1"/><text x="${x(v)}" y="${m.t+ph+16}" text-anchor="middle" class="kj-ax">${v}%</text>`;
+  }
+  s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(100)}" y2="${y(100)}" stroke="#8A968F" stroke-dasharray="5 4"/><text x="${m.l+6}" y="${y(100)-6}" class="kj-ax">Target output 100%</text>`;
+  s+=`<line y1="${m.t}" y2="${m.t+ph}" x1="${x(80)}" x2="${x(80)}" stroke="#8A968F" stroke-dasharray="5 4"/><text x="${x(80)+5}" y="${m.t+12}" class="kj-ax">Serapan 80%</text>`;
+  s+=`<text x="${m.l+pw/2}" y="${H-6}" text-anchor="middle" class="kj-axt">Serapan anggaran (realisasi ÷ pagu)</text>`;
+  s+=`<text transform="translate(13 ${m.t+ph/2}) rotate(-90)" text-anchor="middle" class="kj-axt">Capaian output</text>`;
+  const seen={}, placed=[{x1:m.l+6,x2:m.l+6+110,y1:y(100)-18,y2:y(100)-3},{x1:x(80)+5,x2:x(80)+5+62,y1:m.t,y2:m.t+15}], pts=[];
+  rows.forEach(r=>{
+    const key=Math.round(x(r.pa))+","+Math.round(y(r.po)); seen[key]=(seen[key]||0)+1;
+    const cx=x(r.pa)+(seen[key]-1)*8, cy=y(r.po);
+    pts.push({r,cx,cy});
+    s+=`<circle cx="${cx}" cy="${cy}" r="6.5" fill="${sc[r.st]}" fill-opacity=".88" stroke="#0D1210" stroke-width="1.5"><title>${kjEsc(r.kode+" · "+r.uraian)}\nSerapan ${fmt2(r.pa)}% · Output ${fmt2(r.po)}%</title></circle>`;
+  });
+  // label hanya untuk RO yang perlu diperhatikan; posisi dipilih agar tidak bertumpuk
+  pts.filter(p=>p.r.st!=="ok" || p.r.pa<80).forEach(p=>{
+    const t=kjShort(p.r.uraian,26), tw=t.length*6.1, th=12;
+    const cands=[[1,0],[-1,0],[0,-1],[0,1],[1,-1],[-1,-1],[1,1],[-1,1],[1,-2],[-1,-2],[0,-2],[1,2],[-1,2],[0,2]];
+    let pick=null;
+    for(const [dx,dy] of cands){
+      const lx = dx>0 ? p.cx+11 : dx<0 ? p.cx-11-tw : p.cx-tw/2;
+      const ly = dy===0 ? p.cy+4 : dy<0 ? p.cy-12+(dy+1)*16 : p.cy+20+(dy-1)*16;
+      const box={x1:lx, x2:lx+tw, y1:ly-th, y2:ly+3};
+      const inside = box.x1>=m.l-30 && box.x2<=W-2 && box.y1>=2 && box.y2<=H-m.b+6;
+      const hit = placed.some(b=>!(box.x2<b.x1||box.x1>b.x2||box.y2<b.y1||box.y1>b.y2)) ||
+                  pts.some(q=>q!==p && q.cx>box.x1-8 && q.cx<box.x2+8 && q.cy>box.y1-8 && q.cy<box.y2+8);
+      if(inside && !hit){ pick={lx,ly,box,dx}; break; }
+    }
+    if(!pick){ const lx=Math.min(W-2-tw, p.cx+11), ly=p.cy+4; pick={lx,ly,box:{x1:lx,x2:lx+tw,y1:ly-th,y2:ly+3},dx:1}; }
+    placed.push(pick.box);
+    s+=`<text x="${pick.lx}" y="${pick.ly}" class="kj-lb">${kjEsc(t)}</text>`;
+  });
+  svg.innerHTML=s;
+}
+function kjRoCard(r){
+  const sc=kjStatusColor(), sh=v=>Math.min(120,v)/120*100;
+  return `<div class="kj-ro">
+    <div class="kj-nm"><div class="kj-kc">${kjEsc(r.kro.split(" ")[0])} · ${kjEsc(kjShort(kjNoCode(r.kro),42))}</div>${kjEsc(r.uraian)}<small><span class="kj-st ${r.st}">${kjStatusLabel[r.st]}</span>RO ${kjEsc(r.kode)}</small></div>
+    <div class="kj-vc">
+      <div class="kj-goal"><span>100%</span></div>
+      <div class="kj-col"><div class="kj-val" style="color:${pctColor(r.pa)}">${fmt2(r.pa)}%</div><div class="kj-plot"><i style="height:${sh(r.pa)}%;background-color:${pctColor(r.pa)}"></i></div><div class="kj-cap">Serapan</div></div>
+      <div class="kj-col"><div class="kj-val" style="color:${sc[r.st]}">${fmt2(r.po)}%</div><div class="kj-plot"><i style="height:${sh(r.po)}%;background-color:${sc[r.st]}"></i></div><div class="kj-cap">Output</div></div>
+    </div>
+    <div class="kj-det">
+      <div>Anggaran<br><b>${kjRp(r.real)}</b> dari ${kjRp(r.pagu)}<br>sisa ${kjRp(r.pagu-r.real)}</div>
+      <div>Output<br><b>${kjInt(r.realRO)}</b> dari target ${kjInt(r.target)} ${kjEsc(r.satuan)}</div>
+    </div>
+  </div>`;
+}
+function renderKjList(){
+  const el=document.getElementById("kjList"); if(!el || !kinerjaData) return;
+  const q=kjSearch.trim().toLowerCase();
+  const all=kjComputeRows();
+  const rows=all.filter(r=>{
+    if(kjFilter==="bad" && r.st!=="bad") return false;
+    if(kjFilter==="up" && r.st!=="up") return false;
+    if(kjFilter==="low" && !(r.pa<80)) return false;
+    return !q || (r.uraian+" "+r.kro+" "+r.kegiatan+" "+r.kode).toLowerCase().includes(q);
+  });
+  if(!rows.length){ el.innerHTML='<div class="kj-empty">Tidak ada sub komponen yang cocok.</div>'; return; }
+  const order=[]; rows.forEach(r=>{ if(!order.includes(r.kegiatan)) order.push(r.kegiatan); });
+  el.innerHTML = order.map(k=>{
+    const kg = kinerjaData.kegiatan.find(g=>(g.kode+" "+g.nama)===k);
+    const code=k.split(" ")[0], name=k.slice(code.length+1);
+    const p = kg ? kg.pagu : all.filter(r=>r.kegiatan===k).reduce((s,r)=>s+r.pagu,0);
+    const re = kg ? kg.real : all.filter(r=>r.kegiatan===k).reduce((s,r)=>s+r.real,0);
+    const pc = p>0 ? re/p*100 : 0;
+    return `<div class="kj-grp"><div class="kj-grp-head"><div class="t"><small>${kjEsc(code)}</small>${kjEsc(name)}</div><div class="m">Pagu ${kjRp(p)} · Realisasi ${kjRp(re)} · <b style="color:${pctColor(pc)}">${fmt2(pc)}%</b></div></div><div class="kj-grid">${rows.filter(r=>r.kegiatan===k).map(kjRoCard).join("")}</div></div>`;
+  }).join("");
+}
+(function(){ try{
+  const chips=document.querySelectorAll("#kjChips [data-f]");
+  chips.forEach(b=> b.addEventListener("click", ()=>{
+    kjFilter=b.dataset.f; chips.forEach(c=>c.classList.toggle("active", c===b)); renderKjList();
+  }));
+  const inp=document.getElementById("kjSearchInput");
+  if(inp) inp.addEventListener("input", ()=>{ kjSearch=inp.value; renderKjList(); });
+  let rt=null;
+  window.addEventListener("resize", ()=>{ clearTimeout(rt); rt=setTimeout(()=>{ if(typeof activeView!=="undefined" && activeView==="kinerja") renderKjScatter(); },150); });
+ }catch(e){} })();
 
 /* ---------- computation ---------- */
 const isMakassarName = (n)=> /bbppks/i.test(n) && /makassar/i.test(n);
@@ -1645,7 +2009,7 @@ function computeTableRows(t, group){
 
 /* ---------- rendering ---------- */
 function render(){
-  if(!table && IKPA_DATA.length===0) return;
+  if(!table && IKPA_DATA.length===0 && !akunData && !kinerjaData) return;
   uploadGrid.style.display="none";
   appEl.style.display="block";
 
@@ -1662,18 +2026,21 @@ function render(){
   renderIkpaHighlight();
   renderIkpaTable();
   renderAkunView();
+  renderKinerjaView();
 
   // show/hide sidebar items depending on which datasets are available
-  const available = { realisasi: !!table, ikpa: IKPA_DATA.length>0, akun: !!akunData };
+  const available = { realisasi: !!table, ikpa: IKPA_DATA.length>0, akun: !!akunData, kinerja: !!kinerjaData };
   navRealisasi.style.display = available.realisasi ? "flex" : "none";
   navIkpa.style.display = available.ikpa ? "flex" : "none";
   navAkun.style.display = available.akun ? "flex" : "none";
+  navKinerja.style.display = available.kinerja ? "flex" : "none";
   const availableCount = Object.values(available).filter(Boolean).length;
   sidebarEl.style.display = availableCount>1 ? "flex" : "none";
   if(available[activeView]) switchView(activeView);
   else if(available.realisasi) switchView("realisasi");
   else if(available.ikpa) switchView("ikpa");
-  else switchView("akun");
+  else if(available.akun) switchView("akun");
+  else switchView("kinerja");
 }
 
 /* ---------- info tambahan kartu sorotan ---------- */
