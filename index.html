@@ -537,28 +537,29 @@
   .kj-grp-head .t{ font-weight:600; font-size:13.5px; color:var(--gold); } .kj-grp-head .t small{ color:var(--faint); font-weight:400; margin-right:8px; }
   .kj-grp-head .m{ font-size:12px; color:var(--sub); }
   .kj-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
-  .kj-ro{ display:grid; grid-template-columns:150px minmax(0,1fr); gap:12px 40px; padding:16px 18px; border:1px solid var(--line); border-radius:12px; background:rgba(255,255,255,.02); align-items:center; }
+  .kj-ro{ display:grid; grid-template-columns:150px minmax(0,1fr); gap:12px 44px; padding:16px 18px; border:1px solid var(--line); border-radius:12px; background:rgba(255,255,255,.02); align-items:center; }
   .kj-ro:hover{ background:rgba(255,255,255,.04); }
   .kj-nm{ grid-column:1 / -1; min-height:84px; font-size:13.5px; font-weight:500; }
   .kj-nm small{ display:block; font-weight:400; font-size:11.5px; color:var(--faint); margin-top:3px; }
   .kj-kc{ font-size:10.5px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--faint); margin-bottom:4px; }
   .kj-st{ display:inline-block; font-size:11px; font-weight:600; padding:2px 9px; border-radius:99px; margin:0 6px 0 0; }
   .kj-st.ok{ color:var(--teal); background:rgba(79,176,138,.16); } .kj-st.up{ color:#7FA6E0; background:rgba(127,166,224,.16); } .kj-st.bad{ color:var(--red); background:rgba(226,104,90,.16); }
-  .kj-vc{ display:flex; gap:14px; align-items:flex-end; height:136px; position:relative; }
+  .kj-vc{ display:flex; gap:10px; align-items:flex-end; height:200px; position:relative; }
   .kj-col{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; min-width:0; }
-  .kj-val{ font-size:13px; font-weight:700; height:22px; line-height:18px; white-space:nowrap; flex:none; }
-  .kj-plot{ position:relative; width:100%; height:92px; flex:none; border-radius:8px; background:rgba(255,255,255,.05); overflow:hidden; display:flex; align-items:flex-end; }
-  .kj-plot i{ display:block; width:100%; border-radius:8px 8px 0 0; background-image:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 55%); }
-  .kj-cap{ font-size:11px; color:var(--faint); height:22px; line-height:22px; flex:none; }
-  .kj-goal{ position:absolute; left:0; right:0; bottom:calc(22px + 92px * 100 / 120); border-top:1px dashed rgba(255,255,255,.35); pointer-events:none; }
+  .kj-val{ font-size:15px; font-weight:700; height:22px; line-height:18px; white-space:nowrap; flex:none; }
+  .kj-plot{ position:relative; width:34px; height:156px; flex:none; border-radius:6px; background:rgba(255,255,255,.05); overflow:hidden; display:flex; align-items:flex-end; }
+  .kj-plot i{ display:block; width:100%; border-radius:6px 6px 0 0; background-image:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 55%); }
+  .kj-cap{ font-size:12px; color:var(--faint); height:22px; line-height:22px; flex:none; }
+  .kj-goal{ position:absolute; left:0; right:0; bottom:calc(22px + 156px * 100 / 120); border-top:1px dashed rgba(255,255,255,.35); pointer-events:none; }
   .kj-goal span{ position:absolute; right:-32px; top:-7px; font-size:9.5px; color:var(--faint); }
-  .kj-det{ font-size:12px; color:var(--sub); line-height:1.55; } .kj-det b{ color:var(--ink); font-weight:600; } .kj-det div + div{ margin-top:8px; }
+  .kj-det{ font-size:12.5px; color:var(--sub); line-height:1.55; } .kj-det b{ color:var(--ink); font-weight:600; } .kj-det div + div{ margin-top:8px; }
   .kj-empty{ padding:26px; text-align:center; color:var(--faint); font-size:13px; }
   @media(max-width:899px){
     .kj-attn-grid{ grid-template-columns:1fr; }
     .kj-grid{ grid-template-columns:1fr; }
   }
   @media(max-width:480px){ .kj-tiles{ grid-template-columns:1fr; } }
+  @media(max-width:560px){ .kj-ro{ grid-template-columns:1fr; gap:14px; } .kj-vc{ max-width:200px; } .kj-det{ display:grid; grid-template-columns:1fr 1fr; gap:14px; } .kj-det div + div{ margin-top:0; } }
   #kjChips .attn-chip.active{ background:var(--chip); border-color:rgba(127,166,224,.55); color:var(--ink); }
 
 
