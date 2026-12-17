@@ -764,7 +764,7 @@
             <div class="hl-right">
             <div id="akunChartWrap">
               <div class="chart-card-head">
-                <span style="font-size:12px; font-weight:500; color:var(--sub);">Pagu vs Realisasi per jenis belanja</span>
+                <span style="font-size:12px; font-weight:500; color:var(--sub);">Sisa anggaran per jenis belanja</span>
               </div>
               <div class="chart-wrap"><canvas id="akunChart"></canvas></div>
             </div>
@@ -2501,27 +2501,26 @@ function renderAkunChart(){
   akunChartInstance = new Chart(canvas, {
     type:"bar",
     data:{ labels:data.map(d=>d.name), datasets:[
-      { label:"Pagu", data:data.map(d=>d.Pagu),
-        backgroundColor:(ctx)=>makeVGradient(ctx.chart.ctx, ctx.chart.chartArea, "#232B26", "#3A433C"),
-        borderRadius:8, borderSkipped:false, barPercentage:0.8, categoryPercentage:0.8,
-        datalabels:{ display:true, anchor:"end", align:"end", offset:4, color:"#9AA6A0", font:{size:10.5, weight:"600"}, formatter:(v)=> "Rp "+formatCompact(v) } },
-      { label:"Realisasi", data:data.map(d=>d.Realisasi),
+      { label:"Sisa anggaran", data:data.map(d=>Math.max(0, d.Pagu-d.Realisasi)),
         backgroundColor:(ctx)=>makeVGradient(ctx.chart.ctx, ctx.chart.chartArea, "#E0B563", ORANGE),
-        borderRadius:8, borderSkipped:false, barPercentage:0.8, categoryPercentage:0.8,
-        datalabels:{ display:true, anchor:"end", align:"end", offset:4, color:"#F2C08C", font:{size:10.5, weight:"600"}, formatter:(v)=> "Rp "+formatCompact(v) } }
+        borderRadius:10, borderSkipped:false, barPercentage:0.55, categoryPercentage:0.8,
+        datalabels:{ display:true, anchor:"end", align:"end", offset:4, color:"#F2C08C", textAlign:"center", font:{size:11, weight:"600"},
+          formatter:(v, ctx)=>{ const d=data[ctx.dataIndex]; const pc=d.Pagu>0 ? (d.Pagu-d.Realisasi)/d.Pagu*100 : 0; return ["Rp "+formatCompact(v), fmt2(pc)+"% dari pagu"]; } } }
     ]},
     options:{
       interaction:{ mode:"index", intersect:false },
       responsive:true, maintainAspectRatio:false,
-      layout:{ padding:{top:26} },
+      layout:{ padding:{top:34} },
       animation:{ duration:700, easing:"easeOutQuart" },
       plugins:{
-        legend:{ position:"top", align:"end", labels:{ boxWidth:10, boxHeight:10, usePointStyle:true, pointStyle:"circle", font:{size:12}, color:"#DCE3DE" } },
-        tooltip:{ mode:"index", intersect:false, filter:(item)=>item.datasetIndex===1, callbacks:{ label:(item)=>{ const d=data[item.dataIndex]; return `Sisa: ${formatFull(d.Pagu-d.Realisasi)}`; } } }
+        legend:{ display:false },
+        tooltip:{ callbacks:{
+          title:(items)=> items[0].label,
+          label:(item)=>{ const d=data[item.dataIndex]; return [`Sisa: ${formatFull(d.Pagu-d.Realisasi)}`, `Pagu: ${formatFull(d.Pagu)}`, `Realisasi: ${formatFull(d.Realisasi)}`]; } } }
       },
       scales:{
         x:{ ticks:{ font:{size:11.5}, color:"#DCE3DE" }, grid:{ display:false }, border:{display:false} },
-        y:{ beginAtZero:true, grace:"6%", ticks:{ font:{size:11}, color:"#B7C1BB", callback:(v)=>formatCompactAxis(v) }, grid:{ color:"rgba(255,255,255,.06)" }, border:{display:false} }
+        y:{ beginAtZero:true, grace:"8%", ticks:{ font:{size:11}, color:"#B7C1BB", callback:(v)=>formatCompactAxis(v) }, grid:{ color:"rgba(255,255,255,.06)" }, border:{display:false} }
       }
     }
   });
