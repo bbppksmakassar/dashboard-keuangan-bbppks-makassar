@@ -575,7 +575,7 @@
   @media(min-width:900px){
     #akunCard .hl-body{ grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr); gap:24px 34px; }
     #akunCard .hl-left{ grid-column:1 / -1; }
-    #akunCard .hl-left .mini-grid{ grid-template-columns:repeat(3,1fr); border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:6px 0; }
+    #akunCard .hl-left .mini-grid{ grid-template-columns:repeat(4,1fr); border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:6px 0; }
     #akunCard .hl-left .mini{ flex-direction:column; align-items:flex-start; justify-content:center; gap:4px; border-top:none; border-left:1px solid var(--line); padding:12px 24px; }
     #akunCard .hl-left .mini:first-child{ border-left:none; padding-left:2px; }
     #akunCard .hl-left .mini .value{ font-size:28px; text-align:left; }
@@ -2471,11 +2471,13 @@ function renderAkunView(){
   document.getElementById("akunMini").innerHTML = `
     <div class="mini"><div class="label">Total Pagu</div><div class="value serif" id="akPagu" style="color:${GOLD}">0</div></div>
     <div class="mini"><div class="label">Total Realisasi</div><div class="value serif" id="akReal" style="color:${GOLD}">0</div></div>
-    <div class="mini"><div class="label">Sisa Anggaran</div><div class="value serif" id="akSisa" style="color:${GOLD}">0</div></div>`;
+    <div class="mini"><div class="label">Sisa Anggaran</div><div class="value serif" id="akSisa" style="color:${GOLD}">0</div></div>
+    <div class="mini"><div class="label">% Realisasi</div><div class="value serif" id="akPct" style="color:${pctColor(gt.pct)}">0</div></div>`;
   const rupiahFmt = (v)=> "Rp " + formatCompact(v);
   animateNumberText(document.getElementById("akPagu"), gt.pagu, {format:rupiahFmt});
   animateNumberText(document.getElementById("akReal"), gt.realisasi, {format:rupiahFmt});
   animateNumberText(document.getElementById("akSisa"), gt.sisa, {format:rupiahFmt});
+  animateNumberText(document.getElementById("akPct"), gt.pct, {decimals:2, format:(v)=>fmt2(v)+"%"});
   renderAkunChart();
   renderAkunAttnPanel();
 }
