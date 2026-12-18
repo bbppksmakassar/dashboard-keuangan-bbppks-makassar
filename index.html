@@ -1488,12 +1488,18 @@
     var els=document.querySelectorAll('[style*="#"],[fill*="#"],[stroke*="#"],[stop-color*="#"],[style*="rgba(255,255,255"],[data-o-style],[data-o-fill],[data-o-stroke],[data-o-stop-color]');
     for(var i=0;i<els.length;i++){ var el=els[i];
       for(var k=0;k<ATTRS.length;k++){ var a=ATTRS[k], o="data-o-"+a;
+        var mm="data-m-"+a;
         if(light){
           var cur=el.getAttribute(a); if(cur==null) continue;
           var orig = el.hasAttribute(o) ? el.getAttribute(o) : null;
-          if(orig===null){ if(!/#[0-9A-Fa-f]{6}|rgba\(255,255,255,/.test(cur)) continue; el.setAttribute(o,cur); orig=cur; }
+          if(orig!==null && cur!==el.getAttribute(mm)){ orig=cur; }          /* diubah oleh skrip halaman: jadikan nilai asli baru */
+          if(orig===null){ if(!/#[0-9A-Fa-f]{6}|rgba\(255,255,255,/.test(cur)) continue; orig=cur; }
           var nv=mapStr(orig); if(nv!==cur) el.setAttribute(a,nv);
-        } else if(el.hasAttribute(o)){ el.setAttribute(a,el.getAttribute(o)); el.removeAttribute(o); }
+          el.setAttribute(o,orig); el.setAttribute(mm,nv);
+        } else if(el.hasAttribute(o)){
+          if(el.getAttribute(a)===el.getAttribute(mm)) el.setAttribute(a,el.getAttribute(o));
+          el.removeAttribute(o); el.removeAttribute(mm);
+        }
       }
     }
   }
