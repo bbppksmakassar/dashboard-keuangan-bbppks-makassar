@@ -3219,8 +3219,6 @@ function akunCakeSVG(pagu, real, uid, P){
     const lay=[[0,.34,P.b],[.34,.52,P.c],[.52,.86,P.a],[.86,1,P.d]];
     const face=(a)=>{ const [x,y]=arc(a); return lay.map(([f0,f1,c])=>`<path d="M${C[0]} ${C[1]+H*f0}L${x} ${y+H*f0}L${x} ${y+H*f1}L${C[0]} ${C[1]+H*f1}Z" fill="${c}" opacity=".78"/>`).join(""); };
     s+=`<g filter="url(#${g("Sh")})">${face(a0)}${face(a1)}${strip(0,.34,P.b)}${strip(.34,.52,P.c)}${strip(.52,.86,P.a)}${strip(.86,1,P.d)}<path d="${top}" fill="url(#${g("Cr")})" stroke="${P.e}" stroke-width="1.5" stroke-linejoin="round"/></g>`;
-    const bs=Math.min(1.1,.55+th/360*1.6), bx=C[0]+rx*.55*Math.cos(rad(mid)), by=C[1]+ry*.55*Math.sin(rad(mid))-5;
-    s+=`<g transform="translate(${bx.toFixed(1)} ${by.toFixed(1)}) scale(${bs.toFixed(2)})"><path d="M0 -9c-7-3-12 3-10 10 2 7 7 11 10 13 3-2 8-6 10-13 2-7-3-13-10-10z" fill="${P.berry}"/><path d="M-4 -8l4 3 4-3-2 -4h-4z" fill="#4FB08A"/><g fill="#FFD9A8"><circle cx="-4" cy="0" r="1"/><circle cx="3" cy="2" r="1"/><circle cx="0" cy="7" r="1"/></g></g>`;
   }
   return s;
 }
