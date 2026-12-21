@@ -2657,7 +2657,7 @@ function renderKjList(){
     const p = kg ? kg.pagu : all.filter(r=>r.kegiatan===k).reduce((s,r)=>s+r.pagu,0);
     const re = kg ? kg.real : all.filter(r=>r.kegiatan===k).reduce((s,r)=>s+r.real,0);
     const pc = p>0 ? re/p*100 : 0;
-    return `<div class="kj-grp"><div class="kj-grp-head"><div class="t"><small>${kjEsc(code)}</small>${kjEsc(name)}</div><div class="m">Pagu ${kjRp(p)} · Realisasi ${kjRp(re)} · <b style="color:${pctColor(pc)}">${fmt2(pc)}%</b></div></div><div class="kj-grid">${rows.filter(r=>r.kegiatan===k).map(r=>kjRoCard(r, all.indexOf(r))).join("")}</div></div>`;
+    return `<div class="kj-grp"><div class="kj-grp-head"><div class="t"><small>${kjEsc(code)}</small>${kjEsc(name)}</div></div><div class="kj-grid">${rows.filter(r=>r.kegiatan===k).map(r=>kjRoCard(r, all.indexOf(r))).join("")}</div></div>`;
   }).join("");
 }
 (function(){ try{
