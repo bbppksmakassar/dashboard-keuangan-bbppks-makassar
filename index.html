@@ -1215,6 +1215,8 @@
   .cake-cap{ font-size:12.5px; color:var(--sub); margin-top:2px; }
   .cake-cap b{ color:var(--gold); }
   .cake-cap2{ font-size:11.5px; color:var(--faint); margin-top:4px; }
+  html[data-theme="light"] .highlight .ring-wrap::before{ opacity:.35 !important; animation:none; }
+  html[data-theme="light"] .highlight .ring-wrap svg{ filter:drop-shadow(0 0 4px color-mix(in srgb, currentColor 22%, transparent)); }
 </style>
 <script>(function(){var t="light";try{var v=localStorage.getItem("theme");if(v==="light"||v==="dark")t=v;}catch(e){}document.documentElement.setAttribute("data-theme",t);var l=document.getElementById("lightCss");if(l)l.media=(t==="light"?"all":"not all");})();</script>
 </head>
@@ -1478,7 +1480,7 @@
 
 <script>
 (function(){
-  var LMAP={"#E0B563":"#B4851F","#E0994D":"#C77A2A","#4FB08A":"#2E8F6B","#E2685A":"#D04A3C","#7FA6E0":"#4A7BC8","#8A968F":"#6B7870","#DCE3DE":"#2B3731","#B7C1BB":"#46524B","#E9EEEA":"#16201B","#E8EEEA":"#16201B","#9AA79E":"#74817A","#9AA6A0":"#6B7870","#F2C08C":"#B4701F","#F0C08A":"#B4701F","#232B26":"#E4EAE6","#161C19":"#FFFFFF","#0D1210":"#F4F7F5","#2A322D":"#E2E8E4","#3A433C":"#CBD5CE","#1E2521":"#EEF2EF","#17251F":"#E6F3ED","#8FD6B5":"#2E8F6B","#0B100E":"#F4F7F5","#0A0F0D":"#F4F7F5","#0E1411":"#F4F7F5","#5A655D":"#9AA79E","#F0907F":"#D04A3C","#2A2116":"#FBF3E2","#3A1A18":"#FBE9E6","#2A1D1B":"#FBE9E6","#2A1B1A":"#FBE9E6"};
+  var LMAP={"#E0B563":"#B4851F","#F2B01E":"#B07410","#5B8DEF":"#3F6FD0","#2BB6E8":"#1D88B3","#E0994D":"#C77A2A","#4FB08A":"#2E8F6B","#E2685A":"#D04A3C","#7FA6E0":"#4A7BC8","#8A968F":"#6B7870","#DCE3DE":"#2B3731","#B7C1BB":"#46524B","#E9EEEA":"#16201B","#E8EEEA":"#16201B","#9AA79E":"#74817A","#9AA6A0":"#6B7870","#F2C08C":"#B4701F","#F0C08A":"#B4701F","#232B26":"#E4EAE6","#161C19":"#FFFFFF","#0D1210":"#F4F7F5","#2A322D":"#E2E8E4","#3A433C":"#CBD5CE","#1E2521":"#EEF2EF","#17251F":"#E6F3ED","#8FD6B5":"#2E8F6B","#0B100E":"#F4F7F5","#0A0F0D":"#F4F7F5","#0E1411":"#F4F7F5","#5A655D":"#9AA79E","#F0907F":"#D04A3C","#2A2116":"#FBF3E2","#3A1A18":"#FBE9E6","#2A1D1B":"#FBE9E6","#2A1B1A":"#FBE9E6"};
   var ATTRS=["style","fill","stroke","stop-color"];
   function mapStr(v){
     v=v.replace(/#[0-9A-Fa-f]{6}/g,function(h){ return LMAP[h.toUpperCase()]||h; });
@@ -1531,7 +1533,7 @@
 })();
 </script>
 <script>/* ---------- tema terang/gelap: peta warna ---------- */
-const __LMAP = {"#E0B563":"#B4851F","#E0994D":"#C77A2A","#4FB08A":"#2E8F6B","#E2685A":"#D04A3C","#7FA6E0":"#4A7BC8","#8A968F":"#6B7870","#DCE3DE":"#2B3731","#B7C1BB":"#46524B","#E9EEEA":"#16201B","#E8EEEA":"#16201B","#9AA79E":"#74817A","#9AA6A0":"#6B7870","#F2C08C":"#B4701F","#F0C08A":"#B4701F","#232B26":"#E4EAE6","#161C19":"#FFFFFF","#0D1210":"#F4F7F5","#2A322D":"#E2E8E4","#3A433C":"#CBD5CE","#1E2521":"#EEF2EF","#17251F":"#E6F3ED","#8FD6B5":"#2E8F6B","#0B100E":"#F4F7F5","#0A0F0D":"#F4F7F5","#0E1411":"#F4F7F5","#5A655D":"#9AA79E","#F0907F":"#D04A3C","#2A2116":"#FBF3E2","#3A1A18":"#FBE9E6","#2A1D1B":"#FBE9E6","#2A1B1A":"#FBE9E6"};
+const __LMAP = {"#E0B563":"#B4851F","#F2B01E":"#B07410","#5B8DEF":"#3F6FD0","#2BB6E8":"#1D88B3","#E0994D":"#C77A2A","#4FB08A":"#2E8F6B","#E2685A":"#D04A3C","#7FA6E0":"#4A7BC8","#8A968F":"#6B7870","#DCE3DE":"#2B3731","#B7C1BB":"#46524B","#E9EEEA":"#16201B","#E8EEEA":"#16201B","#9AA79E":"#74817A","#9AA6A0":"#6B7870","#F2C08C":"#B4701F","#F0C08A":"#B4701F","#232B26":"#E4EAE6","#161C19":"#FFFFFF","#0D1210":"#F4F7F5","#2A322D":"#E2E8E4","#3A433C":"#CBD5CE","#1E2521":"#EEF2EF","#17251F":"#E6F3ED","#8FD6B5":"#2E8F6B","#0B100E":"#F4F7F5","#0A0F0D":"#F4F7F5","#0E1411":"#F4F7F5","#5A655D":"#9AA79E","#F0907F":"#D04A3C","#2A2116":"#FBF3E2","#3A1A18":"#FBE9E6","#2A1D1B":"#FBE9E6","#2A1B1A":"#FBE9E6"};
 function __isLight(){ try{ return document.documentElement.getAttribute("data-theme")==="light"; }catch(e){ return false; } }
 function __c(h){ if(!__isLight()) return h; if(__LMAP[h]) return __LMAP[h]; if(typeof h==="string" && h.indexOf("rgba(255,255,255,")===0) return h.replace("rgba(255,255,255,","rgba(20,40,30,"); return h; }
 
