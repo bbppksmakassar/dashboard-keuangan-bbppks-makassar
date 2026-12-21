@@ -2971,9 +2971,6 @@ function renderIkpaHighlight(){
 
   renderIkpaRank(row);
   document.getElementById("ikpaMini").innerHTML = `
-    <div class="mini"><div class="label">Kualitas Perencanaan Anggaran</div><div class="value serif" id="ikPerenc" style="color:${ikpaColor(row.perencanaan)}">0</div></div>
-    <div class="mini"><div class="label">Kualitas Pelaksanaan Anggaran</div><div class="value serif" id="ikPelaks" style="color:${ikpaColor(row.pelaksanaan)}">0</div></div>
-    <div class="mini"><div class="label">Kualitas Hasil Pelaksanaan</div><div class="value serif" id="ikHasil" style="color:${ikpaColor(row.hasil)}">0</div></div>
     <div class="mini mini-with-ring">
       ${ringSVG("ikRing", 0, ikpaColor(row.nilaiAkhir))}
       <div>
@@ -2982,9 +2979,6 @@ function renderIkpaHighlight(){
         <div id="ikTrendBadge"></div>
       </div>
     </div>`;
-  animateNumberText(document.getElementById("ikPerenc"), row.perencanaan, {decimals:2});
-  animateNumberText(document.getElementById("ikPelaks"), row.pelaksanaan, {decimals:2});
-  animateNumberText(document.getElementById("ikHasil"), row.hasil, {decimals:2});
   animateRing("ikRing", row.nilaiAkhir, ikpaColor(row.nilaiAkhir));
   const ikpaYesterday = getYesterdayIkpaRanks();
   renderTrendBadge("ikTrendBadge", row.nilaiAkhir, ikpaYesterday && ikpaYesterday[row.uraian] ? ikpaYesterday[row.uraian].nilaiAkhir : null, ikpaPrevLabel);
