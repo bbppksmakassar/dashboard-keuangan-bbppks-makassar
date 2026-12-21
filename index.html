@@ -389,7 +389,7 @@
   .hl-body{ display:grid; grid-template-columns:minmax(300px,390px) minmax(0,1fr); gap:34px; align-items:start; }
   .hl-left, .hl-right{ min-width:0; }
   .hl-right{ border-left:1px solid var(--line); padding-left:34px; }
-  .highlight .hl-rank{ flex-direction:column; align-items:stretch; gap:12px; margin:0 0 20px; }
+  .highlight .hl-rank{ flex-direction:column; flex-wrap:nowrap; align-items:stretch; gap:12px; margin:0 0 20px; }
   .highlight .mini-grid{ grid-template-columns:1fr; gap:0; margin:0; padding:0; border:none; }
   .highlight .mini{ flex-direction:row; align-items:center; justify-content:space-between; border-left:none; border-top:1px solid var(--line); padding:14px 2px; gap:12px; }
   .highlight .mini .label{ margin:0; text-transform:none; letter-spacing:0; font-size:12.5px; color:var(--sub); }
@@ -991,7 +991,7 @@
   .hl-body{ display:grid; grid-template-columns:minmax(300px,390px) minmax(0,1fr); gap:34px; align-items:start; }
   .hl-left, .hl-right{ min-width:0; }
   .hl-right{ border-left:1px solid var(--line); padding-left:34px; }
-  .highlight .hl-rank{ flex-direction:column; align-items:stretch; gap:12px; margin:0 0 20px; }
+  .highlight .hl-rank{ flex-direction:column; flex-wrap:nowrap; align-items:stretch; gap:12px; margin:0 0 20px; }
   .highlight .mini-grid{ grid-template-columns:1fr; gap:0; margin:0; padding:0; border:none; }
   .highlight .mini{ flex-direction:row; align-items:center; justify-content:space-between; border-left:none; border-top:1px solid var(--line); padding:14px 2px; gap:12px; }
   .highlight .mini .label{ margin:0; text-transform:none; letter-spacing:0; font-size:12.5px; color:var(--sub); }
@@ -1551,11 +1551,7 @@ Chart.register({
   id: "whiteBg",
   beforeDraw: (chart) => {
     const {ctx, width, height} = chart;
-    ctx.save();
-    ctx.globalCompositeOperation = "destination-over";
-    ctx.fillStyle = __c("#161C19");
-    ctx.fillRect(0, 0, width, height);
-    ctx.restore();
+    /* latar transparan: mengikuti warna kartu (tidak ada kotak solid di atas kartu semi-transparan) */
   }
 });
 Chart.defaults.font.family = "'IBM Plex Sans','Inter',system-ui,sans-serif";
@@ -2778,7 +2774,7 @@ function renderHighlightTarget(table, row){
     return (t && g && g.pagu>0) ? { n, pct:g.pct, target:t.tw[tw-1] } : null;
   }).filter(Boolean);
   if(!rows.length){ el.innerHTML = ""; return; }
-  el.innerHTML = `<div class="hl-ptitle">Realisasi vs target triwulan ${TW_ROMAN[tw-1]}<span>garis putih = target</span></div>` +
+  el.innerHTML = `<div class="hl-ptitle">Realisasi vs target triwulan ${TW_ROMAN[tw-1]}<span>garis vertikal = target</span></div>` +
     rows.map(r=>{
       const d = r.pct - r.target, ok = d>=0, col = ok ? "var(--teal)" : "var(--red)";
       return `<div class="tg-row">
@@ -2921,7 +2917,7 @@ function renderHighlight(table){
         {
           label:"Pagu",
           data: data.map(d=>d.Pagu),
-          backgroundColor:(ctx)=>makeVGradient(ctx.chart.ctx, ctx.chart.chartArea, __c("#232B26"), __c("#3A433C")),
+          backgroundColor:(ctx)=>makeVGradient(ctx.chart.ctx, ctx.chart.chartArea, __isLight()?"#E4EAE6":"#3A4540", __isLight()?"#CBD5CE":"#566359"),
           borderRadius:8, borderSkipped:false, barPercentage:0.8, categoryPercentage:0.8,
           datalabels:{ display:true, anchor:"end", align:"end", offset:4, color:__c("#9AA6A0"), font:{size:10.5, weight:"600"}, formatter:(v)=> "Rp "+formatCompact(v) }
         },
