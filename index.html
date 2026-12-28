@@ -613,6 +613,22 @@
   .cake-cap{ font-size:12.5px; color:var(--sub); margin-top:2px; }
   .cake-cap b{ color:var(--gold); }
   .cake-cap2{ font-size:11.5px; color:var(--faint); margin-top:4px; }
+  .badge.dt-ok{ color:var(--teal) !important; border:1.5px solid var(--teal) !important; background:color-mix(in srgb, var(--teal) 12%, transparent) !important; }
+  .badge.dt-late{ color:var(--red) !important; border:1.5px solid var(--red) !important; background:color-mix(in srgb, var(--red) 12%, transparent) !important; }
+  .badge.dt-ok::before{ content:"\2713\00a0"; font-weight:700; } .badge.dt-late::before{ content:"!\00a0"; font-weight:700; }
+  .nt-ov{ position:fixed; inset:0; z-index:9999; display:grid; place-items:center; padding:16px; background:rgba(10,16,13,.45); backdrop-filter:blur(3px); animation:ntFade .25s ease; }
+  .nt-ov.nt-out{ opacity:0; transition:opacity .2s ease; }
+  .nt-dlg{ --ac:var(--teal); position:relative; overflow:hidden; width:min(420px,100%); background:var(--surface); color:var(--ink); border:1.5px solid var(--line); border-top:4px solid var(--ac); border-radius:18px; box-shadow:0 24px 60px rgba(0,0,0,.45); padding:22px 22px 18px; animation:ntUp .35s cubic-bezier(.2,.8,.2,1); }
+  .nt-dlg.late{ --ac:var(--red); } .nt-dlg.part{ --ac:var(--gold); }
+  .nt-hd{ display:flex; gap:14px; align-items:flex-start; }
+  .nt-ic{ flex:0 0 44px; height:44px; border-radius:50%; display:grid; place-items:center; font-size:22px; font-weight:700; color:var(--ac); border:1.5px solid var(--ac); background:color-mix(in srgb, var(--ac) 12%, transparent); }
+  .nt-tt{ margin:0; padding-top:2px; font-size:15.5px; font-weight:600; line-height:1.5; } .nt-tt b{ font-weight:700; }
+  .nt-ft{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:16px; } .nt-ft small{ color:var(--faint); font-size:12px; }
+  .nt-btn{ background:var(--ac); color:#fff; border:0; border-radius:10px; padding:9px 20px; font:inherit; font-weight:600; cursor:pointer; }
+  .nt-bar{ position:absolute; left:0; bottom:0; height:3px; width:100%; background:var(--ac); transform-origin:left; animation:ntCd 10s linear forwards; }
+  @keyframes ntCd{ to{ transform:scaleX(0); } } @keyframes ntFade{ from{ opacity:0; } } @keyframes ntUp{ from{ opacity:0; transform:translateY(14px) scale(.97); } }
+  @media (max-width:520px){ .nt-ov{ place-items:end center; padding:0; } .nt-dlg{ width:100%; border-radius:18px 18px 0 0; } }
+  @media (prefers-reduced-motion:reduce){ .nt-ov,.nt-dlg,.nt-bar{ animation:none; } }
 </style>
 <style id="lightCss" media="not all">
   :root{
@@ -1217,6 +1233,22 @@
   .cake-cap2{ font-size:11.5px; color:var(--faint); margin-top:4px; }
   html[data-theme="light"] .highlight .ring-wrap::before{ opacity:.35 !important; animation:none; }
   html[data-theme="light"] .highlight .ring-wrap svg{ filter:drop-shadow(0 0 4px color-mix(in srgb, currentColor 22%, transparent)); }
+  .badge.dt-ok{ color:var(--teal) !important; border:1.5px solid var(--teal) !important; background:color-mix(in srgb, var(--teal) 12%, transparent) !important; }
+  .badge.dt-late{ color:var(--red) !important; border:1.5px solid var(--red) !important; background:color-mix(in srgb, var(--red) 12%, transparent) !important; }
+  .badge.dt-ok::before{ content:"\2713\00a0"; font-weight:700; } .badge.dt-late::before{ content:"!\00a0"; font-weight:700; }
+  .nt-ov{ position:fixed; inset:0; z-index:9999; display:grid; place-items:center; padding:16px; background:rgba(10,16,13,.45); backdrop-filter:blur(3px); animation:ntFade .25s ease; }
+  .nt-ov.nt-out{ opacity:0; transition:opacity .2s ease; }
+  .nt-dlg{ --ac:var(--teal); position:relative; overflow:hidden; width:min(420px,100%); background:var(--surface); color:var(--ink); border:1.5px solid var(--line); border-top:4px solid var(--ac); border-radius:18px; box-shadow:0 24px 60px rgba(0,0,0,.45); padding:22px 22px 18px; animation:ntUp .35s cubic-bezier(.2,.8,.2,1); }
+  .nt-dlg.late{ --ac:var(--red); } .nt-dlg.part{ --ac:var(--gold); }
+  .nt-hd{ display:flex; gap:14px; align-items:flex-start; }
+  .nt-ic{ flex:0 0 44px; height:44px; border-radius:50%; display:grid; place-items:center; font-size:22px; font-weight:700; color:var(--ac); border:1.5px solid var(--ac); background:color-mix(in srgb, var(--ac) 12%, transparent); }
+  .nt-tt{ margin:0; padding-top:2px; font-size:15.5px; font-weight:600; line-height:1.5; } .nt-tt b{ font-weight:700; }
+  .nt-ft{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:16px; } .nt-ft small{ color:var(--faint); font-size:12px; }
+  .nt-btn{ background:var(--ac); color:#fff; border:0; border-radius:10px; padding:9px 20px; font:inherit; font-weight:600; cursor:pointer; }
+  .nt-bar{ position:absolute; left:0; bottom:0; height:3px; width:100%; background:var(--ac); transform-origin:left; animation:ntCd 10s linear forwards; }
+  @keyframes ntCd{ to{ transform:scaleX(0); } } @keyframes ntFade{ from{ opacity:0; } } @keyframes ntUp{ from{ opacity:0; transform:translateY(14px) scale(.97); } }
+  @media (max-width:520px){ .nt-ov{ place-items:end center; padding:0; } .nt-dlg{ width:100%; border-radius:18px 18px 0 0; } }
+  @media (prefers-reduced-motion:reduce){ .nt-ov,.nt-dlg,.nt-bar{ animation:none; } }
 </style>
 <script>(function(){var t="light";try{var v=localStorage.getItem("theme");if(v==="light"||v==="dark")t=v;}catch(e){}document.documentElement.setAttribute("data-theme",t);var l=document.getElementById("lightCss");if(l)l.media=(t==="light"?"all":"not all");})();</script>
 </head>
@@ -2493,7 +2525,9 @@ async function tryAutoLoad(isRefresh=false){
     if(gotRealisasi || gotIkpa || gotAkun || gotKinerja){
       if(isRefresh) autoEl.style.display="none"; else { render(); await hideLoader(); }
       if(isRefresh) render();
-      showToast(isRefresh ? "Data terbaru berhasil dimuat" : "Dashboard siap — data berhasil dimuat");
+      let noticeShown = false;
+      if(!isRefresh){ try{ noticeShown = await showDataStatusNotice(); }catch(e){} }
+      if(!noticeShown) showToast(isRefresh ? "Data terbaru berhasil dimuat" : "Dashboard siap — data berhasil dimuat");
     } else if(!isRefresh){
       setLoadError("Data ditemukan tapi formatnya tidak dikenali", "File realisasi.pdf/ikpa.pdf/detail.pdf ditemukan tapi tidak bisa dibaca. Coba muat ulang, atau periksa apakah file sumbernya sudah benar.");
     }
@@ -2539,8 +2573,7 @@ function renderKinerjaView(){
   document.getElementById("kjSatkerName").textContent = kinerjaData.satkerNama || kinerjaData.satkerKode || "Satker";
   const badge=document.getElementById("kjDateBadge");
   const stamp = kinerjaData.tanggal ? idDateLabel(kinerjaData.tanggal) : "";
-  badge.textContent = kinerjaData.periode ? `Laporan Kinerja per ${kinerjaData.periode}` : (stamp ? `Laporan Kinerja per ${stamp}` : "Laporan Kinerja");
-  badge.style.display="inline-block";
+  setDateBadge("kjDateBadge", kinerjaData.periode ? `Laporan Kinerja per ${kinerjaData.periode}` : (stamp ? `Laporan Kinerja per ${stamp}` : "Laporan Kinerja"), kinerjaData.periode || stamp, "bulan");
   const nOk=rows.filter(r=>r.st==="ok").length, nUp=rows.filter(r=>r.st==="up").length, nBad=rows.filter(r=>r.st==="bad").length;
   document.getElementById("kjNote").textContent =
     `${rows.length} sub komponen (RO)${kinerjaData.tanggal?` · dicetak ${stamp}`:""} — ${nOk+nUp} dari ${rows.length} RO mencapai target output.`;
@@ -2577,6 +2610,100 @@ function idDateLabel(dmy){
   const m=/^(\d{2})-(\d{2})-(\d{4})$/.exec(dmy||""); if(!m) return dmy||"";
   const bln=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
   return `${parseInt(m[1],10)} ${bln[parseInt(m[2],10)-1]||m[2]} ${m[3]}`;
+}
+/* ---------- status tanggal data vs tanggal server ---------- */
+let SERVER_DATE = null, SERVER_DATE_SRC = "", SERVER_READY = null;
+const HL_DEFAULTS = {highlightCard:["#E0994D","224,153,77"], ikpaCard:["#4FB08A","79,176,138"], akunCard:["#E0B563","224,181,99"], kinerjaCard:["#7FA6E0","127,166,224"]};
+const HL_BADGES = [["highlightCard","highlightDateBadge"],["ikpaCard","ikpaDateBadge"],["akunCard","akunPrintedDateBadge"],["kinerjaCard","kjDateBadge"]];
+function todayKeyWita(d){ return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Makassar",year:"numeric",month:"2-digit",day:"2-digit"}).format(d); }
+function dateKeyFromIndo(label){
+  const m=/^(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})$/.exec(String(label||"").trim()); if(!m) return null;
+  const i=INDO_MONTHS.findIndex(x=>x.toLowerCase()===m[2].toLowerCase()); if(i<0) return null;
+  return `${m[3]}-${String(i+1).padStart(2,"0")}-${String(parseInt(m[1],10)).padStart(2,"0")}`;
+}
+function monthKeyFromIndo(label){
+  const m=/^(?:\d{1,2}\s+)?([A-Za-z]+)\s+(\d{4})$/.exec(String(label||"").trim()); if(!m) return null;
+  const i=INDO_MONTHS.findIndex(x=>x.toLowerCase()===m[1].toLowerCase()); if(i<0) return null;
+  return `${m[2]}-${String(i+1).padStart(2,"0")}`;
+}
+function hexToTriplet(h){ const n=parseInt(h.slice(1),16); return `${(n>>16)&255},${(n>>8)&255},${n&255}`; }
+function refreshDateStatuses(){
+  if(typeof document==="undefined") return;
+  for(const [cardId,badgeId] of HL_BADGES){
+    const card=document.getElementById(cardId), badge=document.getElementById(badgeId);
+    if(!card||!badge) continue;
+    const label=badge.dataset.dlabel||"";
+    const monthly = badge.dataset.dmode==="bulan";
+    const todayFull = SERVER_DATE?todayKeyWita(SERVER_DATE):null;
+    const key = monthly ? monthKeyFromIndo(label) : dateKeyFromIndo(label);
+    const today = todayFull ? (monthly ? todayFull.slice(0,7) : todayFull) : null;
+    const todayLabel = todayFull ? (monthly ? idDateLabel(todayFull.split("-").reverse().join("-")).replace(/^\d+\s+/,"") : idDateLabel(todayFull.split("-").reverse().join("-"))) : "";
+    const what = monthly ? "Laporan bulan" : "Data tanggal", ref = monthly ? "bulan server" : "tanggal server";
+    badge.classList.remove("dt-ok","dt-late");
+    let hex, rgb;
+    if(key && today){
+      const ok = key===today;
+      badge.classList.add(ok?"dt-ok":"dt-late");
+      const lbl = monthly ? label.replace(/^\d+\s+/,"") : label;
+      badge.title = ok ? `${what} ${lbl} sesuai dengan ${ref} (${SERVER_DATE_SRC})`
+                       : `${what} ${lbl} tidak sesuai dengan ${ref} (${monthly?"bulan ini":"hari ini"}: ${todayLabel}, ${SERVER_DATE_SRC})`;
+      hex = ok ? TEAL : RED; rgb = hexToTriplet(hex);
+    } else {
+      badge.removeAttribute("title");
+      const d=HL_DEFAULTS[cardId]; hex=__c(d[0]); rgb=d[1];
+    }
+    card.style.setProperty("--hl",hex); card.style.setProperty("--hl-rgb",rgb);
+  }
+}
+function setDateBadge(badgeId, text, label, mode){
+  const b=document.getElementById(badgeId); if(!b) return;
+  if(text){ b.textContent=text; b.dataset.dlabel=label||""; if(mode) b.dataset.dmode=mode; b.style.display="inline-block"; }
+  else { b.style.display="none"; delete b.dataset.dlabel; }
+  refreshDateStatuses();
+}
+async function loadServerDate(){
+  try{
+    const r=await fetch(location.href.split("#")[0],{method:"HEAD",cache:"no-store"});
+    const h=r.headers.get("Date");
+    if(h && !isNaN(new Date(h))){ SERVER_DATE=new Date(h); SERVER_DATE_SRC="waktu server"; }
+  }catch(e){}
+  if(!SERVER_DATE){ SERVER_DATE=new Date(); SERVER_DATE_SRC="jam perangkat"; }
+  refreshDateStatuses();
+}
+/* ---------- pop up status data (sekali per sesi) ---------- */
+const NOTICE_KEY = "notifStatusData";
+const NOTICE_ITEMS = [["Realisasi Anggaran","highlightDateBadge"],["IKPA","ikpaDateBadge"],["FA Detail","akunPrintedDateBadge"],["Kinerja","kjDateBadge"]];
+function noticeJoin(a){ return a.length<3 ? a.join(" dan ") : a.slice(0,-1).join(", ")+" dan "+a[a.length-1]; }
+async function showDataStatusNotice(){
+  try{ if(sessionStorage.getItem(NOTICE_KEY)==="1") return false; }catch(e){}
+  try{ await Promise.race([SERVER_READY, new Promise(r=>setTimeout(r,4000))]); }catch(e){}
+  if(!SERVER_DATE) return false;
+  refreshDateStatuses();
+  const ok=[], late=[];
+  for(const [name,id] of NOTICE_ITEMS){
+    const b=document.getElementById(id); if(!b) continue;
+    if(b.classList.contains("dt-ok")) ok.push(name); else if(b.classList.contains("dt-late")) late.push(name);
+  }
+  if(!ok.length && !late.length) return false;
+  const k=todayKeyWita(SERVER_DATE), today=idDateLabel(k.split("-").reverse().join("-"));
+  let cls, ic, html;
+  if(!late.length){ cls=""; ic="\u2713"; html=`Seluruh data sudah diperbarui per hari ini, <b>${today}</b>.`; }
+  else if(!ok.length){ cls="late"; ic="!"; html=`Data belum diperbarui per hari ini (<b>${today}</b>); yang tampil adalah data terakhir yang tersedia.`; }
+  else { cls="part"; ic="!"; html=`${noticeJoin(ok)} sudah diperbarui per hari ini (<b>${today}</b>), sedangkan ${noticeJoin(late)} belum.`; }
+  try{ sessionStorage.setItem(NOTICE_KEY,"1"); }catch(e){}
+  const ov=document.createElement("div");
+  ov.className="nt-ov"; ov.setAttribute("role","dialog"); ov.setAttribute("aria-modal","true"); ov.setAttribute("aria-labelledby","ntTxt");
+  ov.innerHTML=`<div class="nt-dlg ${cls}"><div class="nt-hd"><div class="nt-ic">${ic}</div><p class="nt-tt" id="ntTxt">${html}</p></div>
+    <div class="nt-ft"><small>Menutup otomatis dalam 10 detik</small><button type="button" class="nt-btn">Mengerti</button></div><div class="nt-bar"></div></div>`;
+  document.body.appendChild(ov);
+  let timer=null;
+  const close=()=>{ clearTimeout(timer); document.removeEventListener("keydown",onKey); ov.classList.add("nt-out"); setTimeout(()=>ov.remove(),220); };
+  const onKey=e=>{ if(e.key==="Escape") close(); };
+  document.addEventListener("keydown",onKey);
+  ov.addEventListener("click",e=>{ if(e.target===ov) close(); });
+  const btn=ov.querySelector(".nt-btn"); btn.addEventListener("click",close); btn.focus();
+  timer=setTimeout(close,10000);
+  return true;
 }
 function renderKjScatter(){
   const svg=document.getElementById("kjScatter"); if(!svg || !kinerjaData) return;
@@ -2880,10 +3007,9 @@ function renderHighlight(table){
   document.getElementById("highlightName").textContent = row.entity.split("|").pop().trim();
   const hlDateBadge = document.getElementById("highlightDateBadge");
   if(table.printedDate){
-    hlDateBadge.textContent = `Realisasi per ${table.printedDate}`;
-    hlDateBadge.style.display = "inline-block";
+    setDateBadge("highlightDateBadge", `Realisasi per ${table.printedDate}`, table.printedDate);
   } else {
-    hlDateBadge.style.display = "none";
+    setDateBadge("highlightDateBadge", "", "");
   }
 
   renderHighlightRank(table, row, stats, selectedGroup||table.totalName);
@@ -2963,10 +3089,9 @@ function renderIkpaHighlight(){
   document.getElementById("ikpaName").textContent = row.uraian;
   const ikDateBadge = document.getElementById("ikpaDateBadge");
   if(IKPA_PERIODE && IKPA_PERIODE!==IKPA_PERIODE_DEFAULT){
-    ikDateBadge.textContent = `IKPA per ${IKPA_PERIODE}`;
-    ikDateBadge.style.display = "inline-block";
+    setDateBadge("ikpaDateBadge", `IKPA per ${IKPA_PERIODE}`, IKPA_PERIODE);
   } else {
-    ikDateBadge.style.display = "none";
+    setDateBadge("ikpaDateBadge", "", "");
   }
 
   renderIkpaRank(row);
@@ -3143,10 +3268,9 @@ function renderAkunView(){
   document.getElementById("akunSatkerName").textContent = akunData.satkerNama || akunData.satkerKode || "Satker";
   const printedBadge = document.getElementById("akunPrintedDateBadge");
   if(akunData.printedDate){
-    printedBadge.textContent = `FA Detail per ${akunData.printedDate}`;
-    printedBadge.style.display = "inline-block";
+    setDateBadge("akunPrintedDateBadge", `FA Detail per ${akunData.printedDate}`, akunData.printedDate);
   } else {
-    printedBadge.style.display = "none";
+    setDateBadge("akunPrintedDateBadge", "", "");
   }
   document.getElementById("akunNote").textContent =
     `${akunData.rows.length} akun belanja terbaca.`;
@@ -3558,6 +3682,7 @@ function __applyColors(){
   try{ Chart.defaults.plugins.tooltip.backgroundColor = __c("#232B26"); }catch(e){}
 }
 if(typeof window!=="undefined"){
+  if(typeof document!=="undefined" && typeof fetch==="function"){ SERVER_READY = loadServerDate(); }
   window.__onTheme = function(){ __applyColors(); try{ if(typeof render==="function") render(); }catch(e){} };
 }
 </script>
