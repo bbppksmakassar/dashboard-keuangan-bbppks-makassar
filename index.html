@@ -2636,9 +2636,15 @@ function refreshDateStatuses(){
     const monthly = badge.dataset.dmode==="bulan";
     const todayFull = SERVER_DATE?todayKeyWita(SERVER_DATE):null;
     const key = monthly ? monthKeyFromIndo(label) : dateKeyFromIndo(label);
-    const today = todayFull ? (monthly ? todayFull.slice(0,7) : todayFull) : null;
-    const todayLabel = todayFull ? (monthly ? idDateLabel(todayFull.split("-").reverse().join("-")).replace(/^\d+\s+/,"") : idDateLabel(todayFull.split("-").reverse().join("-"))) : "";
-    const what = monthly ? "Laporan bulan" : "Data tanggal", ref = monthly ? "bulan server" : "tanggal server";
+    let today = null, todayLabel = "";
+    if(todayFull){
+      if(monthly){
+        /* patokan Kinerja = bulan server dikurangi 1 (laporan bulan sebelumnya) */
+        let y=+todayFull.slice(0,4), m=+todayFull.slice(5,7)-1; if(m<1){ m=12; y-=1; }
+        today=`${y}-${String(m).padStart(2,"0")}`; todayLabel=`${INDO_MONTHS[m-1]} ${y}`;
+      } else { today=todayFull; todayLabel=idDateLabel(todayFull.split("-").reverse().join("-")); }
+    }
+    const what = monthly ? "Laporan bulan" : "Data tanggal", ref = monthly ? "patokan H-1 bulan server" : "tanggal server";
     badge.classList.remove("dt-ok","dt-late");
     let hex, rgb;
     if(key && today){
@@ -2646,7 +2652,7 @@ function refreshDateStatuses(){
       badge.classList.add(ok?"dt-ok":"dt-late");
       const lbl = monthly ? label.replace(/^\d+\s+/,"") : label;
       badge.title = ok ? `${what} ${lbl} sesuai dengan ${ref} (${SERVER_DATE_SRC})`
-                       : `${what} ${lbl} tidak sesuai dengan ${ref} (${monthly?"bulan ini":"hari ini"}: ${todayLabel}, ${SERVER_DATE_SRC})`;
+                       : `${what} ${lbl} tidak sesuai dengan ${ref} (${monthly?"seharusnya":"hari ini"}: ${todayLabel}, ${SERVER_DATE_SRC})`;
       hex = ok ? TEAL : RED; rgb = hexToTriplet(hex);
     } else {
       badge.removeAttribute("title");
