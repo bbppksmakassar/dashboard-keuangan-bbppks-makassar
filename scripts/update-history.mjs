@@ -1,8 +1,9 @@
-// Memperbarui history.json dari realisasi.pdf dan ikpa.pdf.
+// Memperbarui history.json dari berkas Realisasi Belanja Satker Per Jenis Belanja.pdf
+// dan Indikator Pelaksanaan Anggaran Satker.pdf.
 // Dijalankan oleh GitHub Actions (lihat .github/workflows/update-history.yml) dari root repo:
 //   npm install pdfjs-dist@3.11.174 --no-save && node scripts/update-history.mjs
 // Parser dan fungsi snapshot diambil langsung dari index.html supaya hasilnya identik dengan dashboard.
-import { readFileSync, writeFileSync, existsSync } from "fs";
+import { readFileSync, writeFileSync, existsSync, readdirSync } from "fs";
 import { join } from "path";
 import { pathToFileURL } from "url";
 import vm from "vm";
@@ -40,17 +41,29 @@ if (existsSync(histPath)) {
   try { const j = JSON.parse(readFileSync(histPath, "utf8")); hist = { realisasi: j.realisasi || {}, ikpa: j.ikpa || {} }; } catch (e) {}
 }
 
-if (existsSync(join(root, "realisasi.pdf"))) {
-  const t = await sb.parseRealisasiPdf(asFile(join(root, "realisasi.pdf")));
+// Cari berkas menurut nama; huruf besar/kecil diabaikan.
+function findPdf(candidates) {
+  const files = readdirSync(root);
+  for (const c of candidates) {
+    const hit = files.find(f => f.toLowerCase() === c.toLowerCase());
+    if (hit) return join(root, hit);
+  }
+  return null;
+}
+const realisasiPath = findPdf(["Realisasi Belanja Satker Per Jenis Belanja.pdf"]);
+const ikpaPath = findPdf(["Indikator Pelaksanaan Anggaran Satker.pdf"]);
+
+if (realisasiPath) {
+  const t = await sb.parseRealisasiPdf(asFile(realisasiPath));
   const iso = sb.idDateToIso(t.printedDate);
   if (iso) { hist.realisasi[iso] = sb.buildRealisasiSnapshot(t); console.log("realisasi:", iso); }
-  else console.warn("Tanggal cetak realisasi.pdf tidak terbaca, dilewati:", t.printedDate);
+  else console.warn("Tanggal cetak realisasi tidak terbaca, dilewati:", t.printedDate);
 }
-if (existsSync(join(root, "ikpa.pdf"))) {
-  const { records, printedDate } = await sb.parseIkpaPdf(asFile(join(root, "ikpa.pdf")));
+if (ikpaPath) {
+  const { records, printedDate } = await sb.parseIkpaPdf(asFile(ikpaPath));
   const iso = sb.idDateToIso(printedDate);
   if (iso) { hist.ikpa[iso] = sb.buildIkpaSnapshot(records); console.log("ikpa:", iso); }
-  else console.warn("Tanggal cetak ikpa.pdf tidak terbaca, dilewati:", printedDate);
+  else console.warn("Tanggal cetak ikpa tidak terbaca, dilewati:", printedDate);
 }
 
 // Simpan hanya tanggal data terbaru + snapshot sebelumnya (hari kerja sebelumnya).
