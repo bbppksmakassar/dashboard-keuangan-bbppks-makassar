@@ -1,11 +1,11 @@
 name: Update history.json
 
-# Berjalan setiap realisasi.pdf / ikpa.pdf di-push (atau manual lewat tab Actions).
+# Berjalan setiap berkas Realisasi / IKPA di-push (atau manual lewat tab Actions).
 on:
   push:
     paths:
-      - "realisasi.pdf"
-      - "ikpa.pdf"
+      - "Realisasi Belanja Satker Per Jenis Belanja.pdf"
+      - "Indikator Pelaksanaan Anggaran Satker.pdf"
   workflow_dispatch:
 
 permissions:
