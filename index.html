@@ -1297,9 +1297,9 @@
         <div class="ld-sub" id="autoLoadSub">Mengambil data dari server.</div>
         <div class="ld-bar" aria-hidden="true"><i id="ldBar"></i></div>
         <ul class="ld-steps" id="ldSteps">
-          <li data-step="realisasi.pdf"><span class="ld-ico wait"></span><span class="ld-name">Realisasi Anggaran<small>realisasi.pdf</small></span><span class="ld-state">Menunggu</span></li>
-          <li data-step="ikpa.pdf"><span class="ld-ico wait"></span><span class="ld-name">IKPA<small>ikpa.pdf</small></span><span class="ld-state">Menunggu</span></li>
-          <li data-step="detail.pdf"><span class="ld-ico wait"></span><span class="ld-name">FA Detail<small>detail.pdf</small></span><span class="ld-state">Menunggu</span></li>
+          <li data-step="realisasi.pdf"><span class="ld-ico wait"></span><span class="ld-name">Realisasi Anggaran<small>Realisasi Belanja Satker Per Jenis Belanja.pdf</small></span><span class="ld-state">Menunggu</span></li>
+          <li data-step="ikpa.pdf"><span class="ld-ico wait"></span><span class="ld-name">IKPA<small>Indikator Pelaksanaan Anggaran Satker.pdf</small></span><span class="ld-state">Menunggu</span></li>
+          <li data-step="detail.pdf"><span class="ld-ico wait"></span><span class="ld-name">FA Detail<small>Laporan Fa Detail (16 Segmen).pdf</small></span><span class="ld-state">Menunggu</span></li>
           <li data-step="kinerja.pdf"><span class="ld-ico wait"></span><span class="ld-name">Kinerja<small>kinerja.pdf</small></span><span class="ld-state">Menunggu</span></li>
         </ul>
         <button type="button" class="ld-retry" id="ldRetry" hidden onclick="location.reload()">Muat ulang</button>
@@ -1319,7 +1319,7 @@
               </div>
               <div style="display:flex; align-items:center; gap:6px;">
                 <div class="badge" id="highlightDateBadge" style="background:var(--chip); color:var(--sub); display:none;"></div>
-                <a class="dl-btn" href="realisasi.pdf" download="realisasi.pdf" style="color:#E0994D; border-color:#E0994D55;" title="Unduh realisasi.pdf"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>Unduh PDF</a>
+                <a class="dl-btn" data-slot="realisasi.pdf" href="Realisasi%20Belanja%20Satker%20Per%20Jenis%20Belanja.pdf" download="Realisasi Belanja Satker Per Jenis Belanja.pdf" style="color:#E0994D; border-color:#E0994D55;" title="Unduh Realisasi Belanja Satker Per Jenis Belanja.pdf"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>Unduh PDF</a>
               </div>
             </div>
             <div class="hl-body">
@@ -1367,7 +1367,7 @@
               </div>
               <div style="display:flex; align-items:center; gap:6px;">
                 <div class="badge" id="ikpaDateBadge" style="background:var(--chip); color:var(--sub); display:none;"></div>
-                <a class="dl-btn" href="ikpa.pdf" download="ikpa.pdf" style="color:#4FB08A; border-color:#4FB08A55;" title="Unduh ikpa.pdf"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>Unduh PDF</a>
+                <a class="dl-btn" data-slot="ikpa.pdf" href="Indikator%20Pelaksanaan%20Anggaran%20Satker.pdf" download="Indikator Pelaksanaan Anggaran Satker.pdf" style="color:#4FB08A; border-color:#4FB08A55;" title="Unduh Indikator Pelaksanaan Anggaran Satker.pdf"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>Unduh PDF</a>
               </div>
             </div>
             <div class="hl-body">
@@ -1420,7 +1420,7 @@
               </div>
               <div style="display:flex; align-items:center; gap:6px;">
                 <div class="badge" id="akunPrintedDateBadge" style="background:var(--chip); color:var(--sub); display:none;"></div>
-                <a class="dl-btn" href="detail.pdf" download="detail.pdf" style="color:#E0B563; border-color:#E0B56355;" title="Unduh detail.pdf"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>Unduh PDF</a>
+                <a class="dl-btn" data-slot="detail.pdf" href="Laporan%20Fa%20Detail%20(16%20Segmen).pdf" download="Laporan Fa Detail (16 Segmen).pdf" style="color:#E0B563; border-color:#E0B56355;" title="Unduh Laporan Fa Detail (16 Segmen).pdf"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>Unduh PDF</a>
               </div>
             </div>
             <p class="note" id="akunNote"></p>
@@ -1468,7 +1468,7 @@
               </div>
               <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
                 <div class="badge" id="kjDateBadge" style="background:var(--chip); color:var(--sub); display:none;"></div>
-                <a class="dl-btn" href="kinerja.pdf" download="kinerja.pdf" style="color:#7FA6E0; border-color:#7FA6E055;" title="Unduh kinerja.pdf"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>Unduh PDF</a>
+                <a class="dl-btn" data-slot="kinerja.pdf" href="kinerja.pdf" download="kinerja.pdf" style="color:#7FA6E0; border-color:#7FA6E055;" title="Unduh kinerja.pdf"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>Unduh PDF</a>
               </div>
             </div>
             <p class="note" id="kjNote"></p>
@@ -2448,7 +2448,20 @@ async function processFiles(files, onFile){
 }
 
 /* ---------- auto-load: fetches realisasi.pdf, ikpa.pdf and detail.pdf from this same folder ---------- */
-const AUTO_LOAD_NAMES = ["realisasi.pdf", "ikpa.pdf", "detail.pdf", "kinerja.pdf"];
+const AUTO_LOAD_NAMES = ["realisasi.pdf", "ikpa.pdf", "detail.pdf", "kinerja.pdf"];   // id slot (dipakai loader)
+/* Nama berkas yang dicari untuk tiap slot. */
+const AUTO_LOAD_CANDIDATES = {
+  "realisasi.pdf": ["Realisasi Belanja Satker Per Jenis Belanja.pdf"],
+  "ikpa.pdf":      ["Indikator Pelaksanaan Anggaran Satker.pdf"],
+  "detail.pdf":    ["Laporan Fa Detail (16 Segmen).pdf"],
+  "kinerja.pdf":   ["kinerja.pdf"]
+};
+const LOADED_NAME = {};
+function updateDownloadLink(slot, fileName){
+  document.querySelectorAll(`a.dl-btn[data-slot="${slot}"]`).forEach(a=>{
+    a.setAttribute("href", encodeURI(fileName)); a.setAttribute("download", fileName); a.title = "Unduh " + fileName;
+  });
+}
 // Status tiap langkah di layar loading (hanya terlihat saat pemuatan pertama).
 const LD_STATES = {
   wait:  { ico:"wait", text:"Menunggu",         weight:0 },
@@ -2500,19 +2513,25 @@ async function tryAutoLoad(isRefresh=false){
     const fetched = [];
     for(const name of AUTO_LOAD_NAMES){
       if(!isRefresh) setStep(name, "fetch");
-      try{
-        const res = await fetch(name, {cache:"no-store"});
-        if(res.ok){
-          const blob = await res.blob();
-          blob.name = name;
-          fetched.push(blob);
-          if(!isRefresh) setStep(name, "parse");
-        } else if(!isRefresh) setStep(name, "miss");
-      }catch(e){ /* ignore individual fetch failures */ if(!isRefresh) setStep(name, "miss"); }
+      let found = false;
+      for(const cand of (AUTO_LOAD_CANDIDATES[name] || [name])){
+        try{
+          const res = await fetch(encodeURI(cand), {cache:"no-store"});
+          if(res.ok){
+            const blob = await res.blob();
+            blob.name = name;                       // id slot, bukan nama berkas
+            fetched.push(blob); found = true;
+            LOADED_NAME[name] = cand; updateDownloadLink(name, cand);
+            if(!isRefresh) setStep(name, "parse");
+            break;
+          }
+        }catch(e){ /* coba kandidat berikutnya */ }
+      }
+      if(!found && !isRefresh) setStep(name, "miss");
     }
     if(fetched.length===0){
       if(!isRefresh){
-        setLoadError("Data tidak ditemukan", `File "realisasi.pdf" dan/atau "ikpa.pdf" belum tersedia di server. Coba muat ulang beberapa saat lagi.`);
+        setLoadError("Data tidak ditemukan", `File "Realisasi Belanja Satker Per Jenis Belanja.pdf" dan/atau "Indikator Pelaksanaan Anggaran Satker.pdf" belum tersedia di server. Coba muat ulang beberapa saat lagi.`);
       }
       return;
     }
@@ -2529,7 +2548,7 @@ async function tryAutoLoad(isRefresh=false){
       if(!isRefresh){ try{ noticeShown = await showDataStatusNotice(); }catch(e){} }
       if(!noticeShown) showToast(isRefresh ? "Data terbaru berhasil dimuat" : "Dashboard siap — data berhasil dimuat");
     } else if(!isRefresh){
-      setLoadError("Data ditemukan tapi formatnya tidak dikenali", "File realisasi.pdf/ikpa.pdf/detail.pdf ditemukan tapi tidak bisa dibaca. Coba muat ulang, atau periksa apakah file sumbernya sudah benar.");
+      setLoadError("Data ditemukan tapi formatnya tidak dikenali", "Berkas PDF ditemukan tapi tidak bisa dibaca. Coba muat ulang, atau periksa apakah file sumbernya sudah benar.");
     }
   }catch(err){
     if(!isRefresh){
